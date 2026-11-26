@@ -9,17 +9,26 @@ const { expressjwt } = require('express-jwt');
 // agregado clase 23/oct
 const i18n = require('./config/i18n');
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
-const rolesRouter = require('./routes/roles');
-const permissionsRouter = require('./routes/permissions');
-const productsRouter = require('./routes/products');
-const variantsRouter = require('./routes/variants');
-const inventoryRouter = require('./routes/inventory');
-const ordersRouter = require('./routes/orders');
-const customersRouter = require('./routes/customers');
-const authRouter = require('./routes/auth');
+// --------------------------------------- ROUTERS DE LA API ---------------------------------
+// ahora viven en la carpeta routes/api
+var indexRouter = require('./routes/api/index');
+var usersRouter = require('./routes/api/users');
+const rolesRouter = require('./routes/api/roles');
+const permissionsRouter = require('./routes/api/permissions');
+const productsRouter = require('./routes/api/products');
+const variantsRouter = require('./routes/api/variants');
+const inventoryRouter = require('./routes/api/inventory');
+const ordersRouter = require('./routes/api/orders');
+const customersRouter = require('./routes/api/customers');
+const authRouter = require('./routes/api/auth');
 
+// -------------------------------------
+
+// ------------------------------------------------ ROUTERS PARA LA WEB ---------------------------
+// para la web
+const indexWebRouter = require('./routes/web/index');
+
+// -----------------------------------------------
 var app = express();
 
 // view engine setup
@@ -59,7 +68,13 @@ app.use(
   })
 );
 
-app.use('/', indexRouter);
+
+
+// agregado clase 31/octubre
+// empezamos a separar el api de lo que es la parte de app web
+app.use('/', indexWebRouter);
+app.use('/health',indexRouter);
+
 // agregado en la clase 10/octubre
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
