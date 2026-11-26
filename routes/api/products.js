@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const logger = require('../../utils/logger');
 
-const controller = require('../../controllers/products');
+const controller = require('../../controllers/api/products');
 
 //Importamos el middleware
 const authorize = require('../../middlewares/authorize');

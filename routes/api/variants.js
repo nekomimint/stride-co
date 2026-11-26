@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const logger = require('../../utils/logger');
 
-const controller = require('../../controllers/variants');
+const controller = require('../../controllers/api/variants');
 
 const authorize = require('../../middlewares/authorize');
 
