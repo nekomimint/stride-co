@@ -6,11 +6,9 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const { expressjwt } = require('express-jwt');
-// agregado clase 23/oct
 const i18n = require('./config/i18n');
 
 // --------------------------------------- ROUTERS DE LA API ---------------------------------
-// ahora viven en la carpeta routes/api
 var indexRouter = require('./routes/api/index');
 var usersRouter = require('./routes/api/users');
 const rolesRouter = require('./routes/api/roles');
@@ -22,13 +20,11 @@ const ordersRouter = require('./routes/api/orders');
 const customersRouter = require('./routes/api/customers');
 const authRouter = require('./routes/api/auth');
 
-// -------------------------------------
-
-// ------------------------------------------------ ROUTERS PARA LA WEB ---------------------------
-// para la web
+// --------------------------------------- ROUTERS Y MIDDLEWARES WEB --------------------------
+const { attachWebUser } = require('./middlewares/webAuth');
+const authWebRouter = require('./routes/web/auth');
 const indexWebRouter = require('./routes/web/index');
 
-// -----------------------------------------------
 var app = express();
 
 // view engine setup
@@ -41,34 +37,34 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// agregado 28/octubre
+// Internacionalización
 app.use(i18n.init);
 
-// Le pasa el idioma a las vistas 
+// Le pasa el idioma a las vistas
 app.use((req, res, next) => {
   res.locals.locale = req.getLocale();
   next();
 });
 
-// Endpoint explicito de Health Check (publico)
+// Endpoint explícito de Health Check (público)
 app.get(['/health', '/api/health'], (req, res) => {
   res.status(200).json({ status: 'UP' });
 });
 
-// Middleware JWT con excepcion para login y health
-const SECRET_KEY = config.get("auth.jwtSecret");
+// --------------------------------------- RUTAS WEB (SSR) ------------------------------------
+// Lee la cookie access_token si existe (sin bloquear vistas públicas) y expone currentUser y can()
+app.use(attachWebUser);
+app.use('/', authWebRouter);
+app.use('/', indexWebRouter);
+
+// --------------------------------------- RUTAS API (JSON + JWT) -----------------------------
+const SECRET_KEY = config.get('auth.jwtSecret');
 app.use(
-  expressjwt({ secret: SECRET_KEY, algorithms: ["HS256"] }).unless({
-    path: [
-      '/api/auth/login',
-      '/auth/login',
-      '/health',
-      '/api/health'
-    ]
+  '/api',
+  expressjwt({ secret: SECRET_KEY, algorithms: ['HS256'] }).unless({
+    path: ['/api/auth/login', '/api/health']
   })
 );
-
-
 
 // agregado clase 31/octubre
 // empezamos a separar el api de lo que es la parte de app web
@@ -87,31 +83,36 @@ app.use('/api/customers', customersRouter);
 app.use('/api/orders', ordersRouter);
 
 // catch 404 and forward to error handler
-app.use(function(req, res, next) {
+app.use(function (req, res, next) {
   next(createError(404));
 });
 
-// error handler (cambiado para soportar traducciones de errores)
-app.use(function(err, req, res, next) {
+// error handler (distingue API JSON de vistas Web HTML)
+app.use(function (err, req, res, next) {
   const status = err.status || 500;
 
-  if (err.name === 'UnauthorizedError'){
-    res.locals.message = req.__("auth.unauthorized"); // Error 401
+  if (err.name === 'UnauthorizedError') {
+    res.locals.message = req.__('auth.unauthorized'); // Error 401
   } else if (status === 403) {
-    res.locals.message = req.__("errors.forbidden"); // Error 403
+    res.locals.message = req.__('errors.forbidden'); // Error 403
   } else if (status === 404) {
-    res.locals.message = req.__("errors.notFound"); // Error 404
+    res.locals.message = req.__('errors.notFound'); // Error 404
   } else if (status === 500) {
-    res.locals.message = req.__("errors.internal"); // Error 500
+    res.locals.message = req.__('errors.internal'); // Error 500
   } else {
     res.locals.message = err.message;
   }
-  
+
   res.locals.status = status;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
-  
-  // Si la petición es JSON (ej. peticiones de la API o E2E), responde en JSON
-  if (req.accepts('json') || (req.path && req.path.startsWith('/api')) || req.xhr) {
+
+  // Si la petición va a /api o pide JSON explícitamente, responde JSON
+  const isApiRequest =
+    (req.path && req.path.startsWith('/api')) ||
+    req.xhr ||
+    req.headers.accept === 'application/json';
+
+  if (isApiRequest) {
     return res.status(status).json({
       error: res.locals.message,
       message: res.locals.message,
@@ -119,7 +120,7 @@ app.use(function(err, req, res, next) {
     });
   }
 
-  // render the error page 
+  // En rutas web renderiza la plantilla de error con su código HTTP real
   res.status(status);
   res.render('error');
 });

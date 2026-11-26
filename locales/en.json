@@ -1,10 +1,31 @@
 {
 	"auth": {
-		"invalidCredentials": "Invalid credentials",
-		"loginSuccess": "Login successful",
-		"unauthorized": "Unauthorized"
-	},
-
+    "invalidCredentials": "Invalid credentials",
+    "loginSuccess": "Login successful",
+    "unauthorized": "Unauthorized",
+    "login": {
+      "title": "Sign in | Stride-Co",
+      "description": "Sign in to your Stride-Co account to access the admin dashboard.",
+      "ariaLabel": "Administrative access",
+      "subtitle": "Admin panel access",
+      "heading": "Sign in",
+      "instructions": "Sign in with your administrator account.",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Password",
+      "togglePassword": "Show or hide password",
+      "submit": "Enter admin panel",
+      "demoTitle": "Demo access",
+      "demoEmail": "Email",
+      "demoPassword": "Password",
+      "backToStore": "Back to store"
+    },
+    "validation": {
+      "emailRequired": "Email address is required",
+      "emailInvalid": "Please enter a valid email address",
+      "passwordRequired": "Password is required"
+    }
+  },
 	"customers": {
 		"customerCreated": "Client created succesfully",
 		"findCustomers": "Show customer list",
@@ -15,8 +36,7 @@
 		"cannotAccessCustomer": "You cannot access this customer",
 		"cannotModifyCustomer": "You cannot modify this customer"
 	},
-
-    "inventory": {
+	"inventory": {
 		"inventoryCreated": "Product inventory created succesfully",
 		"findInventories": "Show product inventories",
 		"inventoryNotFound": "Product inventory not found",
@@ -25,8 +45,7 @@
 		"inventoryDeleted": "Product inventory deleted",
 		"reservedGreaterStock": "The reservation cannot be greater than the stock"
 	},
-
-    "order": {
+	"order": {
 		"orderCreated": "Order created succesfully",
 		"findOrders": "Show orders",
 		"orderNotFound": "Order not found",
@@ -35,7 +54,6 @@
 		"orderDeleted": "Order deleted",
 		"orderNotInUser": "This order does not belong to the current user"
 	},
-
 	"permission": {
 		"permissionCreated": "Permission created succesfully",
 		"findPermissions": "Show permissions that can be granted",
@@ -44,7 +62,6 @@
 		"permissionUpdated": "Permission updated",
 		"permissionDeleted": "Permission deleted"
 	},
-
 	"product": {
 		"productCreated": "Product created succesfully",
 		"findProducts": "Show product list",
@@ -53,7 +70,6 @@
 		"productUpdated": "Product updated",
 		"productDeleted": "Product deleted"
 	},
-
 	"role": {
 		"roleCreated": "Role created succesfully",
 		"findRoles": "Show available roles",
@@ -62,7 +78,6 @@
 		"roleUpdated": "Role updated",
 		"roleDeleted": "Role deleted"
 	},
-
 	"user": {
 		"userCreated": "User created succesfully",
 		"findUsers": "Show users",
@@ -73,9 +88,7 @@
 		"cannotAccessUser": "You cannot access this user",
 		"cannotModifyUser": "You cannot modify this user",
 		"cannotDeleteUser": "You cannot delete this user"
-
 	},
-
 	"variant": {
 		"variantCreated": "Variant created succesfully",
 		"findVariant": "Show product variants",
@@ -85,20 +98,16 @@
 		"variantDeleted": "Variant deleted",
 		"variantInInventory": "This variant is already in an inventory"
 	},
-
 	"error": {
 		"statusLabel": "Status: %s"
 	},
-
 	"index": {
 		"apiWorking": "API working",
 		"welcome": "Welcome to %s"
 	},
-
 	"layout": {
 		"defaultTitle": "My API"
 	},
-
 	"errors": {
 		"notFound": "Not found",
 		"forbidden": "Forbidden",
@@ -106,5 +115,4 @@
 		"noRole": "No role assigned in token",
 		"errorPermissions": "Internal error while verifying permissions"
 	}
-	
 }
