@@ -7,6 +7,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const { expressjwt } = require('express-jwt');
 const i18n = require('./config/i18n');
+const flash = require('./middlewares/flash'); // para F8
 
 // --------------------------------------- ROUTERS DE LA API ---------------------------------
 var indexRouter = require('./routes/api/index');
@@ -39,6 +40,9 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(flash);         // registramos el middleware (neceario para F8)
+
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Internacionalización

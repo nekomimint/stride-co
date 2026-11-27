@@ -1,0 +1,5 @@
+//- views/partials/flash.pug — mensaje de un solo uso (viene de res.locals.flash)
+if flash
+  .alert.alert-dismissible.fade.show(class='alert-' + flash.type, role='alert')
+    = flash.message
+    button.btn-close(type='button', data-bs-dismiss='alert', aria-label='Close')

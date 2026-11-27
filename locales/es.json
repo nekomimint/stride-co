@@ -115,7 +115,7 @@
 		"noRole": "Sin rol asignado en el token",
 		"errorPermissions": "Error interno mientras se verificaban los permisos"
 	},
-"admin": {
+	"admin": {
     "layout": {
       "defaultTitle": "Panel Administrativo | Stride-Co"
     },
@@ -160,6 +160,53 @@
       "roles": "Roles",
       "viewStore": "Ver tienda",
       "logout": "Cerrar sesión"
+    },
+    "products": {
+      "title": "Productos | Panel Stride-Co",
+      "heading": "Productos",
+      "subtitle": "SQL · Product — nombre, marca, categoría, precio y estado.",
+      "new": "Nuevo producto",
+      "edit": "Editar producto",
+      "editAction": "Editar",
+      "deleteAction": "Eliminar",
+      "confirmDelete": "¿Eliminar este producto? Esta acción no se puede deshacer.",
+      "empty": "Aún no hay productos registrados.",
+      "notFound": "Producto no encontrado",
+      "created": "Producto creado",
+      "updated": "Producto actualizado",
+      "deleted": "Producto eliminado",
+      "hasVariants": "No se puede eliminar un producto con variantes. Desactívalo en su lugar.",
+      "table": {
+        "id": "ID",
+        "product": "Producto",
+        "category": "Categoría",
+        "price": "Precio",
+        "status": "Estado",
+        "actions": "Acción"
+      },
+      "status": {
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "form": {
+        "name": "Nombre",
+        "brand": "Marca",
+        "category": "Categoría",
+        "price": "Precio MXN",
+        "description": "Descripción",
+        "active": "Activo",
+        "save": "Guardar",
+        "cancel": "Cancelar"
+      },
+      "errors": {
+        "nameRequired": "El nombre es obligatorio.",
+        "nameLength": "El nombre no puede pasar de 150 caracteres.",
+        "brandLength": "La marca no puede pasar de 100 caracteres.",
+        "categoryInvalid": "Selecciona una categoría válida.",
+        "priceRequired": "El precio es obligatorio.",
+        "priceInvalid": "Ingresa un precio válido (0 o mayor).",
+        "descriptionLength": "La descripción no puede pasar de 2000 caracteres."
+      }
     }
   }
 }

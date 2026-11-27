@@ -1,0 +1,42 @@
+extends ../../layouts/admin
+include ../../mixins/format
+
+block content
+  include ../../partials/flash
+
+  if can('products', 'create', 'any')
+    .d-flex.justify-content-end.mb-3
+      a.btn.btn-dark(href='/admin/products/new')
+        i.bi.bi-plus
+        |  #{__('admin.products.new')}
+
+  if products && products.length
+    .table-responsive
+      table.table.align-middle.bg-white
+        thead.table-light
+          tr
+            th= __('admin.products.table.id')
+            th= __('admin.products.table.product')
+            th= __('admin.products.table.category')
+            th= __('admin.products.table.price')
+            th= __('admin.products.table.status')
+            th= __('admin.products.table.actions')
+        tbody
+          each p in products
+            tr
+              td= p.id
+              td
+                strong= p.name
+                .tiny= p.brand
+              td= p.categoryName
+              td
+                +money(p.price)
+              td= p.active ? __('admin.products.status.active') : __('admin.products.status.inactive')
+              td
+                if can('products', 'update', 'any')
+                  a.btn.btn-sm.btn-outline-primary.me-1(href='/admin/products/' + p.id + '/edit')= __('admin.products.editAction')
+                if can('products', 'delete', 'any')
+                  form.d-inline(method='post', action='/admin/products/' + p.id + '/delete', onsubmit='return confirm(' + JSON.stringify(__('admin.products.confirmDelete')) + ')')
+                    button.btn.btn-sm.btn-outline-danger(type='submit')= __('admin.products.deleteAction')
+  else
+    p.tiny= __('admin.products.empty')
