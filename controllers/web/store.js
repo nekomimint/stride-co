@@ -52,7 +52,7 @@ async function detail(req, res, next) {
     const product = await productService.getActiveDetail(req.params.id);
  
     if (!product) {
-      const err = new Error('Producto no encontrado'); // TODO i18n
+      const err = new Error(req.__('store.detail.notFound'));
       err.status = 404; 
       throw err;
     }

@@ -102,6 +102,20 @@
 		"internal": "Error interno del servidor",
 		"noRole": "Sin rol asignado en el token",
 		"errorPermissions": "Error interno mientras se verificaban los permisos"
+	},
+	"store": {
+		"catalog": {
+			"viewDetail": "Ver detalle"
+		},
+		"detail": {
+			"back": "Volver al catálogo",
+			"selectVariant": "Seleccionar variante (talla y color)",
+			"variantOption": "Talla {{size}} · {{color}} — Disponibles: {{available}}",
+			"addToCart": "Agregar a la bolsa",
+			"outOfStock": "Producto agotado por el momento.",
+			"noVariants": "Este producto aún no tiene variantes disponibles.",
+			"shipping": "Envío nacional · Compra de demostración",
+			"notFound": "Producto no encontrado"
+		}
 	}
-	
 }

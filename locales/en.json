@@ -105,6 +105,20 @@
 		"internal": "Internal server error",
 		"noRole": "No role assigned in token",
 		"errorPermissions": "Internal error while verifying permissions"
+	},
+	"store": {
+	"catalog": {
+		"viewDetail": "View details"
+	},
+	"detail": {
+		"back": "Back to catalog",
+		"selectVariant": "Select variant (size and color)",
+		"variantOption": "Size {{size}} · {{color}} — Available: {{available}}",
+		"addToCart": "Add to bag",
+		"outOfStock": "This product is currently out of stock.",
+		"noVariants": "This product has no available variants yet.",
+		"shipping": "Nationwide shipping · Demo purchase",
+		"notFound": "Product not found"
 	}
-	
+}	
 }

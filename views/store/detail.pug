@@ -4,10 +4,9 @@ include ../mixins/format
 block content
   - var colors = ['#e9f1fd', '#f3e9df', '#e6f0e9', '#eae8f6']
   .container.py-5
-    //- TODO i18n: store.detail.back
     a.btn.btn-link.text-dark.ps-0.mb-3.text-decoration-none(href='/products')
       i.bi.bi-arrow-left
-      |  Volver al catálogo
+      |  #{__('store.detail.back')}
 
     .row.g-4
       .col-md-6
@@ -26,25 +25,18 @@ block content
           //- Formulario HTML normal: funciona sin JavaScript (lo procesa F4)
           form(method='post', action='/cart/items')
             input(type='hidden', name='quantity', value='1')
-            //- TODO i18n: store.detail.selectVariant
-            label.form-label.fw-semibold(for='variantId') Seleccionar variante (talla y color)
+            label.form-label.fw-semibold(for='variantId')= __('store.detail.selectVariant')
             select#variantId.form-select.mb-3(name='variantId', required)
               each v in product.variants
-                //- TODO i18n: store.detail.variantOption
-                option(value=v.id, disabled=(v.available === 0))
-                  | Talla #{v.size} · #{v.color} — #{v.available} disponibles
-            //- TODO i18n: store.detail.addToCart
+                option(value=v.id, disabled=(v.available === 0))= __('store.detail.variantOption', { size: v.size, color: v.color, available: v.available })
             button.btn.btn-dark.btn-lg.w-100(type='submit', disabled=!product.inStock)
               i.bi.bi-bag-plus.me-2
-              | Agregar a la bolsa
+              = __('store.detail.addToCart')
             if !product.inStock
-              //- TODO i18n: store.detail.outOfStock
-              p.text-danger.small.mt-2 Producto agotado por el momento.
+              p.text-danger.small.mt-2= __('store.detail.outOfStock')
         else
-          //- TODO i18n: store.detail.noVariants
-          p.text-secondary Este producto aún no tiene variantes disponibles.
+          p.text-secondary= __('store.detail.noVariants')
 
-        //- TODO i18n: store.detail.shipping
         p.tiny.mt-3
           i.bi.bi-truck
-          |  Envío nacional · Compra de demostración
+          |  #{__('store.detail.shipping')}
