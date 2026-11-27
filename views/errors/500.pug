@@ -4,8 +4,6 @@ block content
   .container.py-5.text-center
     .store-panel.mx-auto(style='max-width:600px')
       i.bi.bi-exclamation-triangle.display-2
-      //- TODO i18n: errors.page.internalCode
       h2.fw-bold.mt-3 500
       p.text-secondary= message
-      //- TODO i18n: errors.page.backHome
-      a.btn.btn-dark(href='/') Volver al inicio
+      a.btn.btn-dark(href='/')= __('common.backHome')

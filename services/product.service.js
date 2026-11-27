@@ -1,8 +1,7 @@
 const Product = require('../models/relationals/Product');
 const ProductVariant = require('../models/relationals/ProductVariant');
 const { Op } = require('sequelize');
-const { findByName, nameById } = require('../utils/categories');
-
+const { findByName, nameById, keyById } = require('../utils/categories');
 const PAGE_SIZE = 8;
 
 async function list() {
@@ -40,7 +39,11 @@ function escapeLike(text) {
 
 function toView(product) {
   const plain = product.get({ plain: true });
-  return { ...plain, categoryName: nameById(plain.category_id) };
+  return {
+    ...plain,
+    categoryName: nameById(plain.category_id),
+    categoryKey: keyById(plain.category_id)
+  };
 }
 
 async function listActive({ q, category, page } = {}) {

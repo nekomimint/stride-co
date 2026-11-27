@@ -9,6 +9,8 @@ const { expressjwt } = require('express-jwt');
 // agregado clase 23/oct
 const i18n = require('./config/i18n');
 
+const language = require('./middlewares/language');
+
 // --------------------------------------- ROUTERS DE LA API ---------------------------------
 // ahora viven en la carpeta routes/api
 var indexRouter = require('./routes/api/index');
@@ -42,6 +44,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // agregado 28/octubre
 app.use(i18n.init);
+
+app.use(language);
 
 // Le pasa el idioma a las vistas 
 app.use((req, res, next) => {

@@ -15,22 +15,18 @@ html(lang=locale || 'es')
           | STRIDE
           span -CO
           small.d-block.fw-normal.text-secondary(style='font-size:.59rem;letter-spacing:2px') MOVE YOUR WAY
-        nav.store-nav.d-flex.align-items-center
-          // TODO i18n: store.nav.home
-          a(href='/', class=(active === 'home' ? 'active' : '')) Inicio
-          // TODO i18n: store.nav.products
-          a(href='/products', class=(active === 'catalog' ? 'active' : '')) Productos
-          
-
+        .d-flex.align-items-center.gap-3
+          nav.store-nav.d-flex.align-items-center
+            a(href='/', class=(active === 'home' ? 'active' : ''))= __('store.nav.home')
+            a(href='/products', class=(active === 'catalog' ? 'active' : ''))= __('store.nav.products')
+          .d-flex.gap-1(role='group', aria-label=__('common.language'))
+            a.btn.btn-sm(href=langUrl('es'), lang='es', class=(locale === 'es' ? 'btn-dark' : 'btn-outline-dark')) ES
+            a.btn.btn-sm(href=langUrl('en'), lang='en', class=(locale === 'en' ? 'btn-dark' : 'btn-outline-dark')) EN
     main
       block content
 
     footer.shop-footer.py-5
       .container.d-flex.justify-content-between.flex-wrap.gap-2
         strong.fs-4 STRIDE-CO
-        //- TODO i18n: store.footer.links
-        div Catálogo · Pedidos · Soporte
-        //- TODO i18n: store.footer.rights
-        small © 2026 Stride-Co. Todos los derechos reservados.
-
-    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js')
+        div= __('store.footer.links')
+        small= __('store.footer.rights')

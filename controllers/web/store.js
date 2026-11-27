@@ -7,9 +7,8 @@ async function home(req, res, next) {
   try {
     const featured = await productService.listFeatured();
     res.render('store/home', {
-      // TODO i18n: store.home.title y store.home.description
-      title: 'Stride-Co | Inicio',
-      description: 'Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.',
+      title: req.__('store.home.title'),
+      description: req.__('store.home.description'),
       active: 'home',
       featured
     });
@@ -25,9 +24,8 @@ async function catalog(req, res, next) {
     const result = await productService.listActive({ q, category, page });
 
     res.render('store/catalog', {
-      // TODO i18n: store.catalog.title y store.catalog.description
-      title: 'Stride-Co | Productos',
-      description: 'Catalogo de tenis Stride-Co: busca por nombre y filtra por categoria.',
+      title: req.__('store.catalog.title'),
+      description: req.__('store.catalog.description'),
       active: 'catalog',
       ...result,
       categories: CATEGORIES,
