@@ -1,0 +1,50 @@
+extends ../layouts/store
+include ../mixins/format
+
+block content
+  - var colors = ['#e9f1fd', '#f3e9df', '#e6f0e9', '#eae8f6']
+  .container.py-5
+    //- TODO i18n: store.detail.back
+    a.btn.btn-link.text-dark.ps-0.mb-3.text-decoration-none(href='/products')
+      i.bi.bi-arrow-left
+      |  Volver al catálogo
+
+    .row.g-4
+      .col-md-6
+        .shoe-art.rounded-4(style='height:420px;background:' + colors[product.id % 4])
+          span.shoe(style='font-size:11rem')
+            i.bi.bi-image
+
+      .col-md-6
+        span.tiny.text-uppercase #{product.categoryName} / #{product.brand}
+        h1.fw-bold.mt-2= product.name
+        h3.fw-bold
+          +money(product.price)
+        p.text-secondary.py-3= product.description
+
+        if product.variants.length
+          //- Formulario HTML normal: funciona sin JavaScript (lo procesa F4)
+          form(method='post', action='/cart/items')
+            input(type='hidden', name='quantity', value='1')
+            //- TODO i18n: store.detail.selectVariant
+            label.form-label.fw-semibold(for='variantId') Seleccionar variante (talla y color)
+            select#variantId.form-select.mb-3(name='variantId', required)
+              each v in product.variants
+                //- TODO i18n: store.detail.variantOption
+                option(value=v.id, disabled=(v.available === 0))
+                  | Talla #{v.size} · #{v.color} — #{v.available} disponibles
+            //- TODO i18n: store.detail.addToCart
+            button.btn.btn-dark.btn-lg.w-100(type='submit', disabled=!product.inStock)
+              i.bi.bi-bag-plus.me-2
+              | Agregar a la bolsa
+            if !product.inStock
+              //- TODO i18n: store.detail.outOfStock
+              p.text-danger.small.mt-2 Producto agotado por el momento.
+        else
+          //- TODO i18n: store.detail.noVariants
+          p.text-secondary Este producto aún no tiene variantes disponibles.
+
+        //- TODO i18n: store.detail.shipping
+        p.tiny.mt-3
+          i.bi.bi-truck
+          |  Envío nacional · Compra de demostración

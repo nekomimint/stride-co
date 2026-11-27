@@ -3,7 +3,7 @@ include format
 mixin productCard(product)
   - var colors = ['#e9f1fd', '#f3e9df', '#e6f0e9', '#eae8f6']
   .col-sm-6.col-lg-3
-    .product-tile.static
+    a.product-tile.d-block.text-decoration-none.text-reset(href='/products/' + product.id)
       .shoe-art(style='background:' + colors[product.id % 4])
         if product.categoryName
           span.tag.badge.text-bg-light= product.categoryName
@@ -12,5 +12,9 @@ mixin productCard(product)
       .p-3
         .tiny= product.brand
         h5.fw-bold.my-1= product.name
-        strong
-          +money(product.price)
+        .d-flex.justify-content-between.align-items-center
+          strong
+            +money(product.price)
+          span.text-decoration-underline.tiny
+            | Ver detalle
+            i.bi.bi-arrow-up-right.ms-1
