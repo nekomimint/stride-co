@@ -1,51 +1,114 @@
-const customerService = require('../../services/customer.service');
+const {Customer} = require('../../models/documents');
 
-const actorOf = (req) => ({ userId: req.auth?.sub, canAny: req.canAny });
+// devuelve true si el usuario tiene permiso 'any' o si el cliente le pertenece
+// Esta funcion es necesaria pues de lo contrario un cliente 
+// podria  ver o actualizar la información de otro cliente
+function canAccess(req, customer) {
+  if (req.canAny) {
+    return true;
+  }
+  return customer.userId !== null && String(customer.userId) === String(req.auth?.sub);
+}
 
-// solo admin y sales (la ruta pide permiso 'any')
+// CREATE 
+// aqui solo podra entrar admin y sales pues la ruta pide tener permiso any
 async function create(req, res, next) {
   try {
-    const customer = await customerService.create(req.body);
-    res.status(201).json({ message: req.__('customers.customerCreated'), data: customer });
-  } catch (err) { next(err); }
+    const customer = await Customer.create(req.body);
+    res.status(201).json({
+      message: req.__('customers.customerCreated'),
+      data: customer
+    });
+  } catch (err) {
+    next(err);
+  }
 }
 
-// solo admin y sales
+
+// READ toda la lista
+// de igual forma aqui solo podrá entrar admin y sales
 async function list(req, res, next) {
   try {
-    const customers = await customerService.list();
-    res.json({ message: req.__('customers.findCustomers'), data: customers });
-  } catch (err) { next(err); }
+    const customers = await Customer.find();
+    res.json({
+      message: req.__('customers.findCustomers'),
+      data: customers
+    });
+  } catch (err) {
+    next(err);
+  }
 }
 
+// READ uno solo
 async function find(req, res, next) {
   try {
-    const result = await customerService.getForActor(req.params.id, actorOf(req));
-    if (result.notFound)  return res.status(404).json({ message: req.__('customers.customerNotFound') });
-    if (result.forbidden) return res.status(403).json({ message: req.__('customers.cannotAccessCustomer') });
+    const customer = await Customer.findById(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ message: req.__('customers.customerNotFound')});
+    }
 
-    res.json({ message: req.__('customers.customerFound'), data: result.customer });
-  } catch (err) { next(err); }
+    if (!canAccess(req, customer)) {
+      return res.status(403).json({ message: req.__('customers.cannotAccessCustomer') });
+    }
+
+    res.json({
+      message: req.__('customers.customerFound'),
+      data: customer
+    });
+  } catch (err) {
+    next(err);
+  }
 }
 
+// UPDATE
 async function update(req, res, next) {
   try {
-    const result = await customerService.update(req.params.id, req.body, actorOf(req));
-    if (result.notFound)  return res.status(404).json({ message: req.__('customers.customerNotFound') });
-    if (result.forbidden) return res.status(403).json({ message: req.__('customers.cannotModifyCustomer') });
+    const customer = await Customer.findById(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ message: req.__('customers.customerNotFound') });
+    }
 
-    res.json({ message: req.__('customers.customerUpdated'), data: result.customer });
-  } catch (err) { next(err); }
+    if (!canAccess(req, customer)) {
+      return res.status(403).json({ message: req.__('customers.cannotModifyCustomer') });
+    }
+
+    const changes = { ...req.body };
+
+    // Esta parte es muy importante, si la persona que entra aqui es un simple
+    // mortal entonces eliminamos el campo userID de esta forma 
+    // evitamos que se reasigne el cliente este cliente a otro usuario
+    if (!req.canAny) 
+      {
+      delete changes.userId;
+    }
+
+    customer.set(changes);
+    // save() corre las validaciones del schema
+    await customer.save(); 
+
+    res.json({
+      message: req.__('customers.customerUpdated'),
+      data: customer
+    });
+  } catch (err) {
+    next(err);
+  }
 }
 
-// solo admin
+// DELETE 
+// solo el admin podra entrar aqui
 async function destroy(req, res, next) {
   try {
-    const customer = await customerService.remove(req.params.id);
-    if (!customer) return res.status(404).json({ message: req.__('customers.customerNotFound') });
-
-    res.json({ message: req.__('customers.customerDeleted'), data: customer });
-  } catch (err) { next(err); }
+    const customer = await Customer.findByIdAndDelete(req.params.id);
+    if (!customer) {
+      return res.status(404).json({ message: req.__('customers.customerNotFound') });
+    }
+    res.json({
+      message: req.__('customers.customerDeleted'),
+      data: customer
+    });
+  } catch (err) {
+    next(err);
+  }
 }
-
 module.exports = { create, list, find, update, destroy };

@@ -1,48 +1,93 @@
-const permissionService = require('../../services/permission.service');
+// importamos la tablita de Permissions para la base de datos
+const Permission = require('../../models/relationals/Permission')
+// que tipos de permisos vamos a tener estarán definidos desde antes
+// entonces estas no las vamos a usar:
 
-// Los permisos están definidos desde antes (seed); estas rutas casi no se usan
-async function create(req, res, next) {
-  try {
-    const permission = await permissionService.create(req.body);
-    res.status(201).json({ message: req.__('permission.permissionCreated'), data: permission });
-  } catch (err) { next(err); }
+// CREATE
+async function create(req, res, next) 
+{
+  const key = req.body.key;
+  const description = req.body.description;
+  const permission = await Permission.create({key:key, description:description});
+
+  // regresamos la respuesta
+  res.status(201).json({message: req.__('permission.permissionCreated'), data: permission });
 }
 
+// READ toda la lista
 async function list(req, res, next) {
-  try {
-    const permissions = await permissionService.list();
-    res.json({ message: req.__('permission.findPermissions'), data: permissions });
-  } catch (err) { next(err); }
+  const permissions = await Permission.findAll();
+  res.json({
+    message: req.__('permission.findPermissions'),
+    data: permissions
+  });
 }
 
-async function find(req, res, next) {
-  try {
-    const permission = await permissionService.findById(req.params.id);
-    if (!permission)
-      return res.status(404).json({ message: req.__('permission.permissionNotFound'), data: null });
+// READ uno por uno
+async function find(req, res, next){
+  const id = req.params.id;
+  const permission = await Permission.findByPk(id);
 
-    res.json({ message: req.__('permission.permissionFound'), data: permission });
-  } catch (err) { next(err); }
+  if (!permission)
+    {
+    return res.status(404).json({
+      message: req.__('permission.permissionNotFound'),
+      data: null
+    });
+  }
+
+  res.json({
+    message: req.__('permission.permissionFound'),
+    data: permission
+  });
+
 }
 
-async function update(req, res, next) {
-  try {
-    const permission = await permissionService.update(req.params.id, req.body);
-    if (!permission)
-      return res.status(404).json({ message: req.__('permission.permissionNotFound') });
+// UPDATE
+async function update(req, res, next)
+ {
+  const id = req.params.id;
+  const key = req.body.key;
+  const description = req.body.description;
+  const permission = await Permission.findByPk(id);
+  
+  if (!permission) {
+    return res.status(404).json({
+      message: req.__('permission.permissionNotFound')
+    });
+  }
 
-    res.json({ message: req.__('permission.permissionUpdated'), data: permission });
-  } catch (err) { next(err); }
+  let changes = {};
+
+  // Solo actualizamos los campos que hayamos enviado
+  changes.key = key ? key : permission.key;
+  changes.description = description ? description : permission.description;
+
+  await permission.update(changes);
+  
+  res.json({
+    message: req.__('permission.permissionUpdated'),
+    data: permission
+  });
 }
 
-async function destroy(req, res, next) {
-  try {
-    const permission = await permissionService.remove(req.params.id);
-    if (!permission)
-      return res.status(404).json({ message: req.__('permission.permissionNotFound') });
+// DELETE
+async function destroy(req, res, next) 
+{
+  const id = req.params.id;
+  const permission = await Permission.findByPk(id);
 
-    res.json({ message: req.__('permission.permissionDeleted'), data: permission });
-  } catch (err) { next(err); }
+  if (!permission) {
+    return res.status(404).json({
+      message: req.__('permission.permissionNotFound')
+    });
+  }
+  await permission.destroy();
+
+  res.json({
+    message: req.__('permission.permissionDeleted'),
+    data: permission
+  });
 }
 
 module.exports = { create, list, find, update, destroy };

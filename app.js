@@ -21,14 +21,11 @@ const inventoryRouter = require('./routes/api/inventory');
 const ordersRouter = require('./routes/api/orders');
 const customersRouter = require('./routes/api/customers');
 const authRouter = require('./routes/api/auth');
-
-// -------------------------------------
-
 // ------------------------------------------------ ROUTERS PARA LA WEB ---------------------------
 // para la web
 const indexWebRouter = require('./routes/web/index');
-
-// -----------------------------------------------
+const cartWebRouter = require('./routes/web/cart');
+const cartService = require('./services/cart.service');
 var app = express();
 
 // view engine setup
@@ -44,9 +41,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 // agregado 28/octubre
 app.use(i18n.init);
 
-// Le pasa el idioma a las vistas 
+// Le pasa el idioma y el conteo del carrito a las vistas 
 app.use((req, res, next) => {
   res.locals.locale = req.getLocale();
+  res.locals.cartCount = cartService.countCookieItems(req.cookies?.[cartService.CART_COOKIE]);
   next();
 });
 
@@ -54,6 +52,9 @@ app.use((req, res, next) => {
 app.get(['/health', '/api/health'], (req, res) => {
   res.status(200).json({ status: 'UP' });
 });
+
+//---- SSR -----///
+app.use('/cart', cartWebRouter);
 
 // Middleware JWT con excepcion para login y health
 const SECRET_KEY = config.get("auth.jwtSecret");
@@ -96,13 +97,17 @@ app.use(function(err, req, res, next) {
   const status = err.status || 500;
 
   if (err.name === 'UnauthorizedError'){
-    res.locals.message = req.__("auth.unauthorized"); // Error 401
+    // Error 401
+    res.locals.message = req.__("auth.unauthorized"); 
   } else if (status === 403) {
-    res.locals.message = req.__("errors.forbidden"); // Error 403
+     // Error 403
+    res.locals.message = req.__("errors.forbidden");
   } else if (status === 404) {
-    res.locals.message = req.__("errors.notFound"); // Error 404
+     // Error 404
+    res.locals.message = req.__("errors.notFound");
   } else if (status === 500) {
-    res.locals.message = req.__("errors.internal"); // Error 500
+    // Error 500
+    res.locals.message = req.__("errors.internal"); 
   } else {
     res.locals.message = err.message;
   }
@@ -110,8 +115,9 @@ app.use(function(err, req, res, next) {
   res.locals.status = status;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
   
-  // Si la petición es JSON (ej. peticiones de la API o E2E), responde en JSON
-  if (req.accepts('json') || (req.path && req.path.startsWith('/api')) || req.xhr) {
+  // Si la petición es JSON (ej. peticiones de la API o E2E) o no pide HTML explícitamente, responde en JSON
+  const wantsHtml = /text\/html/i.test(req.headers.accept || '');
+  if (!wantsHtml || (req.path && req.path.startsWith('/api')) || req.xhr) {
     return res.status(status).json({
       error: res.locals.message,
       message: res.locals.message,

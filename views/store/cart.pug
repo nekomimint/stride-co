@@ -1,0 +1,124 @@
+extends ../layouts/store
+include ../mixins/format
+
+block content
+  .container.py-5
+    .d-flex.justify-content-between.align-items-center.flex-wrap.gap-3.mb-4
+      div
+        //- TODO i18n: store.cart.breadcrumb
+        span.tiny.text-uppercase.fw-bold Stride-Co / Carrito
+        //- TODO i18n: store.cart.heading
+        h2.fw-bold.mb-0 Tu carrito de compras
+      if items && items.length
+        //- TODO i18n: store.cart.continueShopping
+        a.btn.btn-outline-dark(href='/products')
+          i.bi.bi-arrow-left.me-2
+          | Seguir comprando
+
+    if noticeMessage
+      .alert.alert-success.d-flex.align-items-center.gap-2.mb-4(role='alert')
+        i.bi.bi-check-circle-fill
+        span= noticeMessage
+
+    if errorMessage
+      .alert.alert-danger.d-flex.align-items-center.gap-2.mb-4(role='alert')
+        i.bi.bi-exclamation-triangle-fill
+        span= errorMessage
+
+    if items && items.length
+      - var colors = ['#e9f1fd', '#f3e9df', '#e6f0e9', '#eae8f6']
+      .row.g-4.align-items-start
+        .col-lg-8
+          .store-panel
+            .d-flex.justify-content-between.align-items-center.pb-3.mb-3.border-bottom
+              //- TODO i18n: store.cart.itemsPanelTitle
+              h5.fw-bold.mb-0 Productos en tu carrito
+              span.pill= totalItems === 1 ? '1 artículo' : totalItems + ' artículos'
+
+            each item, index in items
+              .d-flex.flex-column.flex-sm-row.justify-content-between.gap-3.py-3(class=(index < items.length - 1 ? 'border-bottom' : ''))
+                .d-flex.gap-3
+                  .shoe-art.rounded-3.flex-shrink-0(style='width:96px;height:96px;background:' + colors[item.productId % 4])
+                    span.shoe(style='font-size:2.4rem')
+                      i.bi.bi-image
+                  div
+                    if item.brand
+                      .tiny= item.brand
+                    h6.fw-bold.mb-1
+                      a.text-decoration-none.text-reset(href='/products/' + item.productId)= item.name
+                    .d-flex.flex-wrap.gap-2.mb-2
+                      if item.categoryName
+                        span.badge.text-bg-light= item.categoryName
+                      if item.size
+                        span.pill Talla: #{item.size}
+                      if item.color
+                        span.pill Color: #{item.color}
+                    .tiny SKU: #{item.sku} · Disponibles: #{item.available}
+                    .mt-1
+                      span.tiny Precio unitario: 
+                      strong
+                        +money(item.unitPrice)
+
+                .d-flex.flex-column.align-items-sm-end.justify-content-between.gap-2
+                  .text-sm-end
+                    .tiny Subtotal
+                    strong.fs-5
+                      +money(item.subtotal)
+
+                  .d-flex.align-items-center.flex-wrap.gap-2
+                    form.d-inline(method='post', action='/cart/items/' + item.variantId)
+                      input(type='hidden', name='delta', value='-1')
+                      button.btn.btn-sm.btn-outline-dark(type='submit', aria-label='Disminuir cantidad')
+                        i.bi.bi-dash
+
+                    form.d-flex.align-items-center.gap-1(method='post', action='/cart/items/' + item.variantId)
+                      input.form-control.form-control-sm.text-center(type='number', name='quantity', value=item.quantity, min='1', max=item.available, style='width:68px', aria-label='Cantidad')
+                      button.btn.btn-sm.btn-dark(type='submit') Actualizar
+
+                    form.d-inline(method='post', action='/cart/items/' + item.variantId)
+                      input(type='hidden', name='delta', value='1')
+                      button.btn.btn-sm.btn-outline-dark(type='submit', disabled=(item.quantity >= item.available), aria-label='Aumentar cantidad')
+                        i.bi.bi-plus
+
+                    form.d-inline(method='post', action='/cart/items/' + item.variantId + '/delete')
+                      button.btn.btn-sm.btn-outline-danger(type='submit', aria-label='Eliminar producto')
+                        i.bi.bi-trash
+
+        .col-lg-4
+          .store-panel
+            //- TODO i18n: store.cart.summaryTitle
+            h5.fw-bold.pb-3.mb-3.border-bottom Resumen del pedido
+            .d-flex.justify-content-between.mb-2
+              span.text-secondary Artículos (#{totalItems})
+              span
+                +money(subtotal)
+            .d-flex.justify-content-between.mb-3
+              span.text-secondary Envío estimado
+              span.text-success.fw-semibold
+                if shipping === 0
+                  | Gratis
+                else
+                  +money(shipping)
+            .d-flex.justify-content-between.align-items-center.pt-3.mb-4.border-top
+              strong.fs-5 Total
+              strong.fs-4
+                +money(total)
+            //- TODO i18n: store.cart.checkoutCta
+            a.btn.btn-lime.w-100.mb-2(href='/products')
+              | Seguir explorando
+              i.bi.bi-arrow-right.ms-2
+            p.tiny.mb-0.text-center
+              i.bi.bi-shield-check.me-1
+              | Tu carrito se guarda automáticamente en este navegador.
+    else
+      .store-panel.text-center.py-5.mx-auto(style='max-width:620px')
+        i.bi.bi-bag.display-3.text-secondary
+        //- TODO i18n: store.cart.emptyTitle
+        h4.fw-bold.mt-3 Tu carrito está vacío
+        //- TODO i18n: store.cart.emptyDescription
+        p.text-secondary.mb-4 Explora el catálogo de tenis Stride-Co y agrega tus tallas favoritas.
+        .d-flex.justify-content-center.flex-wrap.gap-2
+          a.btn.btn-lime(href='/products')
+            | Explorar catálogo
+            i.bi.bi-arrow-right.ms-2
+          a.btn.btn-outline-dark(href='/') Volver al inicio
