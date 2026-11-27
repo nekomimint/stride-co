@@ -114,5 +114,52 @@
 		"internal": "Internal server error",
 		"noRole": "No role assigned in token",
 		"errorPermissions": "Internal error while verifying permissions"
-	}
+	},
+	"admin": {
+    "layout": {
+      "defaultTitle": "Admin Panel | Stride-Co"
+    },
+    "dashboard": {
+      "title": "Dashboard | Stride-Co Admin",
+      "heading": "Control Panel",
+      "subtitle": "Overview of sales, catalog, and inventory",
+      "stats": {
+        "revenue": "Total revenue",
+        "ordersRecorded": "recorded orders",
+        "products": "Active products",
+        "activeCatalog": "In public catalog",
+        "customers": "Customers",
+        "registeredCustomers": "Registered shoppers",
+        "lowStock": "Low stock alerts",
+        "lowStockHint": "Variants with ≤ 5 available"
+      },
+      "recentOrders": {
+        "title": "Recent orders",
+        "viewAll": "View all",
+        "id": "Order ID",
+        "customer": "Customer",
+        "date": "Date",
+        "total": "Total",
+        "empty": "No orders recorded yet."
+      },
+      "lowStock": {
+        "title": "Low inventory",
+        "manage": "Manage",
+        "product": "Product",
+        "sku": "SKU",
+        "available": "Avail.",
+        "empty": "No variants with low inventory."
+      }
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "products": "Products",
+      "orders": "Orders",
+      "customers": "Customers",
+      "users": "Users",
+      "roles": "Roles",
+      "viewStore": "View store",
+      "logout": "Sign out"
+    }
+  }
 }

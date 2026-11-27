@@ -54,10 +54,12 @@ async function handleLogin(req, res, next) {
       });
     }
 
+   const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+
     res.cookie('access_token', authResult.token, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
+      secure: isHttps,
       maxAge: 15 * 60 * 1000
     });
 

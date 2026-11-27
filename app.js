@@ -24,8 +24,12 @@ const authRouter = require('./routes/api/auth');
 const { attachWebUser } = require('./middlewares/webAuth');
 const authWebRouter = require('./routes/web/auth');
 const indexWebRouter = require('./routes/web/index');
+const adminWebRouter = require('./routes/web/admin');
 
 var app = express();
+
+// Ayuda con la detección automática de HTTPS en el controller auth
+app.set('trust proxy', 1);
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -56,6 +60,7 @@ app.get(['/health', '/api/health'], (req, res) => {
 app.use(attachWebUser);
 app.use('/', authWebRouter);
 app.use('/', indexWebRouter);
+app.use('/admin', adminWebRouter);
 
 // --------------------------------------- RUTAS API (JSON + JWT) -----------------------------
 const SECRET_KEY = config.get('auth.jwtSecret');

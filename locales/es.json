@@ -1,31 +1,31 @@
 {
 	"auth": {
-    "invalidCredentials": "Credenciales inválidas",
-    "loginSuccess": "Inicio de sesión exitoso",
-    "unauthorized": "No autorizado",
-    "login": {
-      "title": "Iniciar sesión | Stride-Co",
-      "description": "Inicia sesión en tu cuenta de Stride-Co para acceder al panel administrativo.",
-      "ariaLabel": "Acceso administrativo",
-      "subtitle": "Acceso al panel administrativo",
-      "heading": "Iniciar sesión",
-      "instructions": "Ingresa con tu cuenta de administrador.",
-      "emailLabel": "Correo electrónico",
-      "passwordLabel": "Contraseña",
-      "passwordPlaceholder": "Contraseña",
-      "togglePassword": "Mostrar u ocultar contraseña",
-      "submit": "Entrar al administrador",
-      "demoTitle": "Acceso de demostración",
-      "demoEmail": "Correo",
-      "demoPassword": "Contraseña",
-      "backToStore": "Volver a la tienda"
-    },
-    "validation": {
-      "emailRequired": "El correo electrónico es obligatorio",
-      "emailInvalid": "Ingresa un correo electrónico válido",
-      "passwordRequired": "La contraseña es obligatoria"
-    }
-  },
+		"invalidCredentials": "Credenciales inválidas",
+		"loginSuccess": "Inicio de sesión exitoso",
+		"unauthorized": "No autorizado",
+		"login": {
+			"title": "Iniciar sesión | Stride-Co",
+			"description": "Inicia sesión en tu cuenta de Stride-Co para acceder al panel administrativo.",
+			"ariaLabel": "Acceso administrativo",
+			"subtitle": "Acceso al panel administrativo",
+			"heading": "Iniciar sesión",
+			"instructions": "Ingresa con tu cuenta de administrador.",
+			"emailLabel": "Correo electrónico",
+			"passwordLabel": "Contraseña",
+			"passwordPlaceholder": "Contraseña",
+			"togglePassword": "Mostrar u ocultar contraseña",
+			"submit": "Entrar al administrador",
+			"demoTitle": "Acceso de demostración",
+			"demoEmail": "Correo",
+			"demoPassword": "Contraseña",
+			"backToStore": "Volver a la tienda"
+		},
+		"validation": {
+			"emailRequired": "El correo electrónico es obligatorio",
+			"emailInvalid": "Ingresa un correo electrónico válido",
+			"passwordRequired": "La contraseña es obligatoria"
+		}
+	},
 	"customers": {
 		"customerCreated": "Cliente creado exitosamente",
 		"findCustomers": "Mostrar la lista de clientes",
@@ -114,5 +114,52 @@
 		"internal": "Error interno del servidor",
 		"noRole": "Sin rol asignado en el token",
 		"errorPermissions": "Error interno mientras se verificaban los permisos"
-	}
+	},
+"admin": {
+    "layout": {
+      "defaultTitle": "Panel Administrativo | Stride-Co"
+    },
+    "dashboard": {
+      "title": "Dashboard | Stride-Co Admin",
+      "heading": "Panel de control",
+      "subtitle": "Resumen general de ventas, catálogo e inventario",
+      "stats": {
+        "revenue": "Ingresos totales",
+        "ordersRecorded": "pedidos registrados",
+        "products": "Productos activos",
+        "activeCatalog": "En catálogo público",
+        "customers": "Clientes",
+        "registeredCustomers": "Compradores registrados",
+        "lowStock": "Alertas de stock",
+        "lowStockHint": "Variantes con ≤ 5 disponibles"
+      },
+      "recentOrders": {
+        "title": "Pedidos recientes",
+        "viewAll": "Ver todos",
+        "id": "Folio",
+        "customer": "Cliente",
+        "date": "Fecha",
+        "total": "Total",
+        "empty": "Aún no hay pedidos registrados."
+      },
+      "lowStock": {
+        "title": "Inventario bajo",
+        "manage": "Gestionar",
+        "product": "Producto",
+        "sku": "SKU",
+        "available": "Disp.",
+        "empty": "No hay variantes con inventario bajo."
+      }
+    },
+    "nav": {
+      "dashboard": "Resumen",
+      "products": "Productos",
+      "orders": "Pedidos",
+      "customers": "Clientes",
+      "users": "Usuarios",
+      "roles": "Roles",
+      "viewStore": "Ver tienda",
+      "logout": "Cerrar sesión"
+    }
+  }
 }

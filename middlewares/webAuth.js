@@ -16,8 +16,8 @@ async function attachWebUser(req, res, next) {
     const payload = jwt.verify(token, SECRET_KEY, { algorithms: ['HS256'] });
     req.auth = payload;
 
-    const user = await User.findByPk(payload.sub, {
-      attributes: ['id', 'name', 'email', 'active'],
+  const user = await User.findByPk(payload.sub, {
+      attributes: ['id', 'email', 'active'],
       include: [{ model: Role, as: 'role' }]
     });
 
@@ -32,7 +32,6 @@ async function attachWebUser(req, res, next) {
 
     res.locals.currentUser = {
       id: user.id,
-      name: user.name,
       email: user.email,
       role: roleName
     };
@@ -44,6 +43,7 @@ async function attachWebUser(req, res, next) {
       return Boolean(ac.can(roleName)[method]?.(resource)?.granted);
     };
   } catch (err) {
+    console.error('[attachWebUser]', err.message);
     res.clearCookie('access_token');
     req.auth = null;
   }
