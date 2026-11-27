@@ -1,6 +1,6 @@
 // importamos
-const {Order} = require('../models/documents');
-const {Customer} = require('../models/documents');
+const {Order} = require('../../models/documents');
+const {Customer} = require('../../models/documents');
 
 // Función que devuelve true si el usuario puede acceder a esa orden
 // aqui el detalle es que si recordamos las ordenes guardan el objetct_id

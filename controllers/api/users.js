@@ -1,6 +1,6 @@
-const User = require('../models/relationals/User');
-const Role = require("../models/relationals/Role");
-const {hashPassword} = require('../utils/password')
+const User = require('../../models/relationals/User');
+const Role = require("../../models/relationals/Role");
+const {hashPassword} = require('../../utils/password')
 
 // Devuelve true si el usuario tiene permiso 'any' o si es el dueño del recurso.
 // Es síncrona: solo compara el sub del token con el id del usuario que se quiere tocar.

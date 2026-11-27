@@ -1,5 +1,5 @@
-const Inventory = require('../models/relationals/Inventory');
-const ProductVariant = require('../models/relationals/ProductVariant');
+const Inventory = require('../../models/relationals/Inventory');
+const ProductVariant = require('../../models/relationals/ProductVariant');
 
 // CREATE
 

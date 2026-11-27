@@ -1,5 +1,5 @@
 // importamos la tablita de Permissions para la base de datos
-const Permission = require('../models/relationals/Permission')
+const Permission = require('../../models/relationals/Permission')
 // que tipos de permisos vamos a tener estarán definidos desde antes
 // entonces estas no las vamos a usar:
 

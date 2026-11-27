@@ -1,4 +1,4 @@
-const {Customer} = require('../models/documents');
+const {Customer} = require('../../models/documents');
 
 // devuelve true si el usuario tiene permiso 'any' o si el cliente le pertenece
 // Esta funcion es necesaria pues de lo contrario un cliente 

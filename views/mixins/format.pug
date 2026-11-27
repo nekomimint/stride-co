@@ -1,0 +1,2 @@
+mixin money(amount)
+  = new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'es-MX', { style: 'currency', currency: 'MXN' }).format(Number(amount))

@@ -1,5 +1,5 @@
-const Product = require("../models/relationals/Product");
-const ProductVariant = require("../models/relationals/ProductVariant");
+const Product = require("../../models/relationals/Product");
+const ProductVariant = require("../../models/relationals/ProductVariant");
 
 // list
 async function list(req, res, next) {

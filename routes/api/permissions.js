@@ -1,9 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const controller = require('../controllers/permissions');
-const logger = require('../utils/logger');
+const controller = require('../../controllers/api/permissions');
+const logger = require('../../utils/logger');
 
-const authorize = require('../middlewares/authorize');
+const authorize = require('../../middlewares/authorize');
 
 const log = (message)=>(req, res, next)=>{
     logger.info(message);

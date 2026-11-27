@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "NODE_ENV=production node ./bin/www",
-    "dev": "NODE_ENV=development supervisor ./bin/www",
+    "dev": "cross-env NODE_ENV=development PORT=3000 supervisor ./bin/www",
     "test": "NODE_ENV=test jest --testPathIgnorePatterns=/tests/e2e/",
     "test:e2e": "jest tests/e2e",
     "lint": "eslint .",

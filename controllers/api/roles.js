@@ -1,5 +1,5 @@
-const Permission = require('../models/relationals/Permission');
-const Role = require('../models/relationals/Role');
+const Permission = require('../../models/relationals/Permission');
+const Role = require('../../models/relationals/Role');
 
 // CREATE
 

@@ -9,17 +9,21 @@ const { expressjwt } = require('express-jwt');
 // agregado clase 23/oct
 const i18n = require('./config/i18n');
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
-const rolesRouter = require('./routes/roles');
-const permissionsRouter = require('./routes/permissions');
-const productsRouter = require('./routes/products');
-const variantsRouter = require('./routes/variants');
-const inventoryRouter = require('./routes/inventory');
-const ordersRouter = require('./routes/orders');
-const customersRouter = require('./routes/customers');
-const authRouter = require('./routes/auth');
-
+var indexRouter = require('./routes/api/index');
+var usersRouter = require('./routes/api/users');
+const rolesRouter = require('./routes/api/roles');
+const permissionsRouter = require('./routes/api/permissions');
+const productsRouter = require('./routes/api/products');
+const variantsRouter = require('./routes/api/variants');
+const inventoryRouter = require('./routes/api/inventory');
+const ordersRouter = require('./routes/api/orders');
+const customersRouter = require('./routes/api/customers');
+const authRouter = require('./routes/api/auth');
+// ------------------------------------------------ ROUTERS PARA LA WEB ---------------------------
+// para la web
+const indexWebRouter = require('./routes/web/index');
+const cartWebRouter = require('./routes/web/cart');
+const cartService = require('./services/cart.service');
 var app = express();
 
 // view engine setup
@@ -35,9 +39,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 // agregado 28/octubre
 app.use(i18n.init);
 
-// Le pasa el idioma a las vistas 
+// Le pasa el idioma y el conteo del carrito a las vistas 
 app.use((req, res, next) => {
   res.locals.locale = req.getLocale();
+  res.locals.cartCount = cartService.countCookieItems(req.cookies?.[cartService.CART_COOKIE]);
   next();
 });
 
@@ -45,6 +50,9 @@ app.use((req, res, next) => {
 app.get(['/health', '/api/health'], (req, res) => {
   res.status(200).json({ status: 'UP' });
 });
+
+//---- SSR -----///
+app.use('/cart', cartWebRouter);
 
 // Middleware JWT con excepcion para login y health
 const SECRET_KEY = config.get("auth.jwtSecret");
@@ -59,7 +67,8 @@ app.use(
   })
 );
 
-app.use('/', indexRouter);
+app.use('/', indexWebRouter);
+app.use('/health', indexRouter);
 // agregado en la clase 10/octubre
 app.use('/api/auth', authRouter);
 app.use('/api/users', usersRouter);
@@ -95,8 +104,9 @@ app.use(function(err, req, res, next) {
   res.locals.status = status;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
   
-  // Si la petición es JSON (ej. peticiones de la API o E2E), responde en JSON
-  if (req.accepts('json') || (req.path && req.path.startsWith('/api')) || req.xhr) {
+  // Si la petición es JSON (ej. peticiones de la API o E2E) o no pide HTML explícitamente, responde en JSON
+  const wantsHtml = /text\/html/i.test(req.headers.accept || '');
+  if (!wantsHtml || (req.path && req.path.startsWith('/api')) || req.xhr) {
     return res.status(status).json({
       error: res.locals.message,
       message: res.locals.message,

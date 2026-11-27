@@ -1,6 +1,6 @@
 const config = require("config")
-const {User, Role} = require('../models/relationals');
-const {verifyPassword} = require('../utils/password');
+const {User, Role} = require('../../models/relationals');
+const {verifyPassword} = require('../../utils/password');
 const jwt = require('jsonwebtoken');
     // el atacante puede ver el payload, el sub, pero
     // esto es lo que el atacante no podra recrear:
