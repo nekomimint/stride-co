@@ -1,0 +1,38 @@
+extends ../layouts/store
+include ../mixins/productCard
+
+block content
+  .hero
+    .container
+      .col-lg-7
+        //- TODO i18n: store.home.badge
+        span.badge.text-bg-light.mb-3 NUEVA COLECCIÓN · STRIDE 2026
+        //- TODO i18n: store.home.heroTitle
+        h1
+          | ENCUENTRA TU
+          br
+          span(style='color:var(--lime)') SIGUIENTE PASO.
+        //- TODO i18n: store.home.heroText
+        p.fs-5.opacity-75 Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.
+        a.btn.btn-lime.btn-lg(href='/products')
+          //- TODO i18n: store.home.explore
+          | Explorar colección
+          i.bi.bi-arrow-right.ms-2
+
+  .container.py-5
+    .d-flex.justify-content-between.align-items-end.mb-4
+      div
+        //- TODO i18n: store.home.featuredLabel
+        span.text-uppercase.tiny.fw-bold Seleccionados para ti
+        //- TODO i18n: store.home.featuredTitle
+        h2.fw-bold.mb-0 Destacados
+      a.btn.btn-outline-dark(href='/products')
+        //- TODO i18n: store.home.viewCatalog
+        | Ver catálogo
+    .row.g-4
+      each product in featured
+        +productCard(product)
+      else
+        .col-12
+          //- TODO i18n: store.home.featuredEmpty
+          p.text-secondary Aún no hay productos destacados.

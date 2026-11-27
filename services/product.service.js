@@ -37,7 +37,6 @@ async function remove(id) {
   return true;
 }
 
-module.exports = { list, findById, create, update, remove };
 function escapeLike(text) {
   return text.replace(/[\\%_]/g, '\\$&');
 }
