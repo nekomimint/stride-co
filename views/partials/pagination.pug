@@ -1,0 +1,19 @@
+if pagination && pagination.totalPages > 1
+  //- TODO i18n: common.pagination
+  nav(aria-label='Paginacion')
+    ul.pagination.justify-content-center.mt-5
+      if pagination.prevUrl
+        li.page-item
+          a.page-link(href=pagination.prevUrl) &laquo;
+      else
+        li.page-item.disabled
+          span.page-link &laquo;
+      each item in pagination.pages
+        li.page-item(class=(item.active ? 'active' : ''))
+          a.page-link(href=item.url)= item.number
+      if pagination.nextUrl
+        li.page-item
+          a.page-link(href=pagination.nextUrl) &raquo;
+      else
+        li.page-item.disabled
+          span.page-link &raquo;

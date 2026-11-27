@@ -1,0 +1,16 @@
+include format
+
+mixin productCard(product)
+  - var colors = ['#e9f1fd', '#f3e9df', '#e6f0e9', '#eae8f6']
+  .col-sm-6.col-lg-3
+    .product-tile.static
+      .shoe-art(style='background:' + colors[product.id % 4])
+        if product.categoryName
+          span.tag.badge.text-bg-light= product.categoryName
+        span.shoe
+          i.bi.bi-image
+      .p-3
+        .tiny= product.brand
+        h5.fw-bold.my-1= product.name
+        strong
+          +money(product.price)

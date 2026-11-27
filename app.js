@@ -26,8 +26,7 @@ const authRouter = require('./routes/api/auth');
 
 // ------------------------------------------------ ROUTERS PARA LA WEB ---------------------------
 // para la web
-const indexWebRouter = require('./routes/web/index');
-
+const storeWebRouter = require('./routes/web/store');
 // -----------------------------------------------
 var app = express();
 
@@ -58,13 +57,9 @@ app.get(['/health', '/api/health'], (req, res) => {
 // Middleware JWT con excepcion para login y health
 const SECRET_KEY = config.get("auth.jwtSecret");
 app.use(
-  expressjwt({ secret: SECRET_KEY, algorithms: ["HS256"] }).unless({
-    path: [
-      '/api/auth/login',
-      '/auth/login',
-      '/health',
-      '/api/health'
-    ]
+  '/api',
+  expressjwt({ secret: SECRET_KEY, algorithms: ['HS256'] }).unless({
+    path: ['/api/auth/login', '/api/health']
   })
 );
 
@@ -72,7 +67,7 @@ app.use(
 
 // agregado clase 31/octubre
 // empezamos a separar el api de lo que es la parte de app web
-app.use('/', indexWebRouter);
+app.use('/', storeWebRouter); 
 app.use('/health',indexRouter);
 
 // agregado en la clase 10/octubre
@@ -111,8 +106,12 @@ app.use(function(err, req, res, next) {
   res.locals.error = req.app.get('env') === 'development' ? err : {};
   
   // Si la petición es JSON (ej. peticiones de la API o E2E), responde en JSON
-  if (req.accepts('json') || (req.path && req.path.startsWith('/api')) || req.xhr) {
-    return res.status(status).json({
+const isApiRequest =
+  req.originalUrl.startsWith('/api') ||
+  req.xhr ||
+  req.headers.accept === 'application/json';
+
+if (isApiRequest) {    return res.status(status).json({
       error: res.locals.message,
       message: res.locals.message,
       status: status
@@ -120,8 +119,10 @@ app.use(function(err, req, res, next) {
   }
 
   // render the error page 
+  res.locals.title = 'Stride-Co | ' + res.locals.message;
+  res.locals.description = res.locals.message;
   res.status(status);
-  res.render('error');
+  res.render(status === 404 ? 'errors/404' : 'errors/500');
 });
 
 module.exports = app;
