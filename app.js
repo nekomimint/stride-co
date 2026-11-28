@@ -6,11 +6,9 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const { expressjwt } = require('express-jwt');
-// agregado clase 23/oct
 const i18n = require('./config/i18n');
 
 // --------------------------------------- ROUTERS DE LA API ---------------------------------
-// ahora viven en la carpeta routes/api
 var indexRouter = require('./routes/api/index');
 var usersRouter = require('./routes/api/users');
 const rolesRouter = require('./routes/api/roles');
@@ -26,6 +24,11 @@ const authRouter = require('./routes/api/auth');
 const storeWebRouter = require('./routes/web/store');
 const cartWebRouter = require('./routes/web/cart');
 const cartService = require('./services/cart.service');
+
+// --------------------------------------- ROUTERS Y MIDDLEWARES WEB --------------------------
+const { attachWebUser } = require('./middlewares/webAuth');
+const authWebRouter = require('./routes/web/auth');
+
 var app = express();
 
 // view engine setup
@@ -38,7 +41,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// agregado 28/octubre
+// Internacionalización
 app.use(i18n.init);
 
 // Le pasa el idioma y el conteo del carrito a las vistas 
@@ -48,12 +51,15 @@ app.use((req, res, next) => {
   next();
 });
 
-// Endpoint explicito de Health Check (publico)
+// Endpoint explícito de Health Check (público)
 app.get(['/health', '/api/health'], (req, res) => {
   res.status(200).json({ status: 'UP' });
 });
 
 //---- SSR -----///
+app.use(attachWebUser);
+app.use('/', authWebRouter);
+app.use('/', storeWebRouter);
 app.use('/cart', cartWebRouter);
 
 // Middleware JWT con excepcion para login y health
@@ -65,12 +71,7 @@ app.use(
   })
 );
 
-
-
-// agregado clase 31/octubre
-// empezamos a separar el api de lo que es la parte de app web
-app.use('/', storeWebRouter); 
-app.use('/health',indexRouter);
+app.use('/health', indexRouter);
 
 // agregado en la clase 10/octubre
 app.use('/api/auth', authRouter);
@@ -84,12 +85,12 @@ app.use('/api/customers', customersRouter);
 app.use('/api/orders', ordersRouter);
 
 // catch 404 and forward to error handler
-app.use(function(req, res, next) {
+app.use(function (req, res, next) {
   next(createError(404));
 });
 
-// error handler (cambiado para soportar traducciones de errores)
-app.use(function(err, req, res, next) {
+// error handler (distingue API JSON de vistas Web HTML)
+app.use(function (err, req, res, next) {
   const status = err.status || 500;
 
   if (err.name === 'UnauthorizedError'){
@@ -107,7 +108,7 @@ app.use(function(err, req, res, next) {
   } else {
     res.locals.message = err.message;
   }
-  
+
   res.locals.status = status;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
   

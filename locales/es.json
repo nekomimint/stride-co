@@ -1,9 +1,31 @@
 {
 	"auth": {
-		"invalidCredentials": "Credenciales Inválidas",
-		"loginSuccess": "Inicio de sesión exitoso",
-		"unauthorized": "No autorizado"
-	},
+    "invalidCredentials": "Credenciales inválidas",
+    "loginSuccess": "Inicio de sesión exitoso",
+    "unauthorized": "No autorizado",
+    "login": {
+      "title": "Iniciar sesión | Stride-Co",
+      "description": "Inicia sesión en tu cuenta de Stride-Co para acceder al panel administrativo.",
+      "ariaLabel": "Acceso administrativo",
+      "subtitle": "Acceso al panel administrativo",
+      "heading": "Iniciar sesión",
+      "instructions": "Ingresa con tu cuenta de administrador.",
+      "emailLabel": "Correo electrónico",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Contraseña",
+      "togglePassword": "Mostrar u ocultar contraseña",
+      "submit": "Entrar al administrador",
+      "demoTitle": "Acceso de demostración",
+      "demoEmail": "Correo",
+      "demoPassword": "Contraseña",
+      "backToStore": "Volver a la tienda"
+    },
+    "validation": {
+      "emailRequired": "El correo electrónico es obligatorio",
+      "emailInvalid": "Ingresa un correo electrónico válido",
+      "passwordRequired": "La contraseña es obligatoria"
+    }
+  },
 	"customers": {
 		"customerCreated": "Cliente creado exitosamente",
 		"findCustomers": "Mostrar la lista de clientes",
@@ -23,7 +45,6 @@
 		"inventoryDeleted": "Inventario de producto eliminado",
 		"reservedGreaterStock": "La reserva no puede ser mayor que el stock"
 	},
-
 	"order": {
 		"orderCreated": "Orden creada exitosamente",
 		"findOrders": "Mostrar la lista de órdenes",
@@ -33,7 +54,6 @@
 		"orderDeleted": "Orden eliminada",
 		"orderNotInUser": "Esta orden no le pertenece al usuario actual"
 	},
-
 	"permission": {
 		"permissionCreated": "Permiso creado exitosamente",
 		"findPermissions": "Mostrar los permissos que se pueden otorgar a los usuarios",
@@ -42,7 +62,6 @@
 		"permissionUpdated": "Permiso actualizado",
 		"permissionDeleted": "Permiso eliminado"
 	},
-
 	"product": {
 		"productCreated": "Producto creado exitosamente",
 		"findProducts": "Mostrar la lista de productos",
@@ -51,7 +70,6 @@
 		"productUpdated": "Producto actualizado",
 		"productDeleted": "Producto eliminado"
 	},
-
 	"role": {
 		"roleCreated": "Rol creado exitosamente",
 		"findRoles": "Mostrar los roles disponibles",
@@ -60,7 +78,6 @@
 		"roleUpdated": "Rol actualizado",
 		"roleDeleted": "Rol eliminado"
 	},
-
 	"user": {
 		"userCreated": "Usuario creado exitosamente",
 		"findUsers": "Mostrar la lista de usuarios",
@@ -72,7 +89,6 @@
 		"cannotModifyUser": "No puedes modificar este usuario",
 		"cannotDeleteUser": "No puedes eliminar este usuario"
 	},
-
 	"variant": {
 		"variantCreated": "Variante creada exitosamente",
 		"findVariant": "Mostrar la lista de variantes de productos",
@@ -82,20 +98,16 @@
 		"variantDeleted": "Variante eliminada",
 		"variantInInventory": "Esta variante ya está en un inventario"
 	},
-
 	"error": {
 		"statusLabel": "Estado: %s"
 	},
-
 	"index": {
 		"apiWorking": "API funcionando",
 		"welcome": "Bienvenido a %s"
 	},
-
 	"layout": {
 		"defaultTitle": "Mi API"
 	},
-
 	"errors": {
 		"notFound": "No encontrado",
 		"forbidden": "Acceso denegado",
@@ -103,5 +115,4 @@
 		"noRole": "Sin rol asignado en el token",
 		"errorPermissions": "Error interno mientras se verificaban los permisos"
 	}
-	
 }

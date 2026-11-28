@@ -10,24 +10,16 @@ const authorize = (resource, action, possession = 'any') => {
             const userRole = req.auth?.role || req.user?.role;
 
             if (!userRole) {
-                return res.status(403).json({ message: req.__('errors.noRole') });
+                return next(createError(403, req.__('errors.noRole')));
             }
 
             const grantMethod = `${action}${possession.charAt(0).toUpperCase() + possession.slice(1)}`;
-
-            //debuggear
-            console.log("===== DEBUG RBAC =====");
-            console.log("Rol extraído:", userRole);
-            console.log("Permiso evaluado:", grantMethod, "sobre el recurso:", resource);
             
             //Evalua si AccessControl otorga el permiso
             const permission = ac.can(String(userRole))[grantMethod]?.(resource);
 
-            console.log("Concedido:", permission ? permission.granted : false);
-            console.log("======================");
-
             if (!permission || !permission.granted) {
-                return res.status(403).json({ message: req.__('errors.forbidden') });
+                return next(createError(403, req.__('errors.forbidden')));
             }
 
             req.canAny = ac.can(String(userRole))[`${action}Any`](resource).granted;
@@ -35,8 +27,7 @@ const authorize = (resource, action, possession = 'any') => {
             // Si todo está bien, pasa al controlador
             next();
         } catch (error) {
-            console.error("Error en middleware RBAC:", error);
-            return res.status(500).json({ message: req.__('errors.errorPermissions') });
+            next(createError(500, req.__('errors.errorPermissions')));
         }
     };
 };

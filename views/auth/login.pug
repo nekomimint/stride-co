@@ -1,0 +1,85 @@
+doctype html
+html(lang=locale || 'es')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title= title || __('auth.login.title')
+    meta(name='description', content=description || __('auth.login.description'))
+    link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', rel='stylesheet')
+    link(href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', rel='stylesheet')
+    link(href='/css/stride.css', rel='stylesheet')
+  body
+    .login-shell.active(aria-label=__('auth.login.ariaLabel'))
+      .card.login-card.border-0.shadow-lg.overflow-hidden
+        .px-4.pt-4.pb-3.bg-dark.text-white.d-flex.justify-content-between.align-items-start
+          div
+            .fw-black.fs-3(style='font-weight:900;letter-spacing:-1px')
+              | STRIDE
+              span(style='color:#dfff65') -CO
+            .small.text-white-50= __('auth.login.subtitle')
+          .btn-group.btn-group-sm
+            a.btn(href='?lang=es', class=(locale === 'es' ? 'btn-light' : 'btn-outline-light')) ES
+            a.btn(href='?lang=en', class=(locale === 'en' ? 'btn-light' : 'btn-outline-light')) EN
+
+        .card-body.p-4
+          h4.fw-bold.mb-1= __('auth.login.heading')
+          p.text-secondary.small.mb-4= __('auth.login.instructions')
+
+          if authError
+            .alert.alert-danger.py-2.small(role='alert')= authError
+
+          form(method='POST', action='/login', novalidate)
+            input(type='hidden', name='returnTo', value=returnTo)
+
+            label.form-label.fw-semibold.small(for='loginEmail')= __('auth.login.emailLabel')
+            input#loginEmail.form-control(
+              type='email',
+              name='email',
+              autocomplete='username',
+              required,
+              value=values.email,
+              class=(errors.email ? 'is-invalid mb-1' : 'mb-3')
+            )
+            if errors.email
+              .invalid-feedback.mb-3= errors.email
+
+            label.form-label.fw-semibold.small(for='loginPassword')= __('auth.login.passwordLabel')
+            .input-group(class=(errors.password ? 'is-invalid mb-1' : 'mb-2'))
+              input#loginPassword.form-control(
+                type='password',
+                name='password',
+                autocomplete='current-password',
+                required,
+                placeholder=__('auth.login.passwordPlaceholder'),
+                class=(errors.password ? 'is-invalid' : '')
+              )
+              button.btn.btn-outline-secondary(
+                type='button',
+                onclick="const el=document.getElementById('loginPassword');el.type=el.type==='password'?'text':'password';document.getElementById('loginEye').className='bi '+(el.type==='password'?'bi-eye':'bi-eye-slash');",
+                aria-label=__('auth.login.togglePassword')
+              )
+                i#loginEye.bi.bi-eye
+            if errors.password
+              .invalid-feedback.d-block.mb-2= errors.password
+
+            button.btn.btn-dark.w-100.py-2.mt-3.fw-semibold(type='submit')
+              = __('auth.login.submit')
+              i.bi.bi-arrow-right.ms-1
+
+          if !isProduction
+            .rounded-3.bg-light.border.p-3.small.mt-4
+              .fw-bold.mb-1
+                i.bi.bi-info-circle.me-1
+                = __('auth.login.demoTitle')
+              div
+                = __('auth.login.demoEmail')
+                | : 
+                code jesus@gmail.com
+              div
+                = __('auth.login.demoPassword')
+                | : 
+                code admin123
+
+          a.btn.btn-link.text-dark.w-100.mt-3.text-decoration-none(href='/')
+            i.bi.bi-arrow-left.me-1
+            = __('auth.login.backToStore')
