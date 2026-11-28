@@ -25,8 +25,19 @@ async function authenticate(email, password) {
   return valid ? user : null;
 }
 
+async function authenticateUser(email, password) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const user = await authenticate(normalizedEmail, password);
+  if (!user) return null;
+
+  return {
+    user,
+    token: signToken(user)
+  };
+}
+
 async function getById(id) {
   return User.findOne({ where: { id } });
 }
 
-module.exports = { signToken, authenticate, getById };
+module.exports = { signToken, authenticate, getById, authenticateUser };
