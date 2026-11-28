@@ -69,3 +69,23 @@ Se ha creado la suite de pruebas unitarias y de integración con mocks para el D
    - Filtrado dinámico de la barra lateral mediante el helper `can()`, manteniendo visibles únicamente los módulos autorizados (`/admin/products`) y ocultando enlaces restringidos (`/admin/users`, `/admin/roles`, `/admin/orders`).
 4. Resiliencia ante Fallos de MongoDB:
    - Degradación controlada (`200 OK`): Comprobación de que el panel administrativo continúa renderizando las métricas relacionales de PostgreSQL cuando las consultas a MongoDB rechazan la promesa.
+
+---
+
+## 10. Administración de Productos (`tests/adminProducts.test.js`)
+**Prompt utilizado:**
+> "Crea los tests unitarios y de integración con mocks (Jest + Supertest) para F8 (Administración de productos). IMPORTANTE: Crea únicamente el archivo `tests/adminProducts.test.js` directamente dentro de la carpeta ya existente `tests/` (junto a `tests/cart.test.js`, `tests/webAuth.test.js` y `tests/adminDashboard.test.js`). NO modifiques archivos existentes ni crees carpetas o subcarpetas nuevas (ni `__tests__`, ni `unit/`, ni nada dentro de `tests/e2e/`). Revisa `routes/web/admin.js`, el controller correspondiente en `controllers/web/`, el servicio de productos en `services/` y las vistas Pug en `views/admin/products/`. Sigue el patrón de mocks con `jest.spyOn` y `afterEach(() => jest.restoreAllMocks())` de `tests/cart.test.js` (sin conexión real a PostgreSQL ni MongoDB). En `tests/adminProducts.test.js` cubre protección y RBAC (`products:*:any`), vistas `GET /admin/products`, `GET /admin/products/new` y `GET /admin/products/:id/edit` (incluyendo `404`), formularios PRG y validación en servidor (`POST /admin/products`, `POST /admin/products/:id`, `POST /admin/products/:id/delete`) e internacionalización (`es`/`en`), ejecutando `npx jest tests/adminProducts.test.js` y `npm test` al finalizar."
+
+**Resultado del agente**
+Se ha creado la suite de pruebas unitarias y de integración con mocks para el módulo de Administración de Productos (F8) en `tests/adminProducts.test.js`, aislando la capa de datos (`productService`), la autenticación (`User`) y el control de acceso (`buildAccessControl`), ejecutable con `npm test`.
+### Aspectos cubiertos en la suite:
+1. Protección de Rutas y Control de Acceso RBAC (`products:*:any`):
+   - Sin sesión (`302 Found`): Redirección hacia `/login` cuando no se envía cookie `access_token`.
+   - Usuario sin permisos (`403 Forbidden`): Bloqueo en rutas de creación (`GET /admin/products/new`, `POST /admin/products`) y eliminación (`POST /admin/products/:id/delete`) para roles restringidos.
+2. Consultas, Vistas e Internacionalización:
+   - Listado general (`GET /admin/products`): Renderizado SSR (`200 OK`) de productos y validación bilingüe (`?lang=es` y `?lang=en`).
+   - Formularios (`GET /admin/products/new` y `GET /admin/products/:id/edit`): Renderizado del formulario vacío (`200 OK`), precarga de datos existentes (`200 OK`) y manejo de identificador inexistente (`404 Not Found`).
+3. Validación en Servidor y Patrón PRG:
+   - Creación (`POST /admin/products`): Retorno de `400 Bad Request` conservando valores capturados ante errores de validación, y creación con redirección `302 Found` hacia `/admin/products` cuando los datos son válidos.
+   - Actualización (`POST /admin/products/:id`): Validación `400 Bad Request`, control de `404 Not Found` y redirección PRG (`302 Found`) tras actualizar.
+   - Eliminación (`POST /admin/products/:id/delete`): Manejo de eliminación exitosa (`302 Found`), protección cuando el producto posee variantes asociadas (`302 Found` con mensaje flash) y manejo de ID inexistente (`404 Not Found`).
