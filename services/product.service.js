@@ -2,14 +2,11 @@ const Product = require('../models/relationals/Product');
 const ProductVariant = require('../models/relationals/ProductVariant');
 const { Op } = require('sequelize');
 const { findByName, nameById, keyById } = require('../utils/categories');
-<<<<<<< HEAD
 
 // esto se agrego para la parte de detail
 const Inventory = require('../models/relationals/Inventory');
 
 
-=======
->>>>>>> feat/ssr-admin-products
 const PAGE_SIZE = 8;
 
 async function list() {
@@ -129,5 +126,46 @@ async function removeIfNoVariants(id) {
 // ni aceptar ni rechazar el cambio, tenemos que hacer una fucion de ambos
 // (donde se exporten los dos mundos)
 
-module.exports = { list, findById, create, update, remove, listActive, listFeatured, listAll, findForEdit, removeIfNoVariants};
+async function getActiveDetail(id) {
+  // un id no numérico haría fallar a PostgreSQL (500); aquí debe ser 404
+  if (!/^\d+$/.test(String(id))) return null;
 
+  const product = await Product.findOne({
+    where: { id, active: true },
+    include: [{
+      model: ProductVariant,
+      as: 'variants',
+      required: false,
+      where: { active: true },
+      include: [{ model: Inventory, as: 'inventory', required: false }]
+    }]
+  });
+  if (!product) return null;
+
+  const plain = toView(product);
+
+  const variants = (plain.variants || [])
+    .map((v) => ({
+      id: v.id,
+      sku: v.sku,
+      size: v.size,
+      color: v.color,
+      // disponible = stock - reserved
+      available: Math.max(0, (v.inventory?.stock ?? 0) - (v.inventory?.reserved ?? 0))
+    }))
+    .sort((a, b) =>
+      String(a.size ?? '').localeCompare(String(b.size ?? ''), undefined, { numeric: true }));
+
+  return {
+    id: plain.id,
+    name: plain.name,
+    brand: plain.brand,
+    description: plain.description,
+    price: Number(plain.price),
+    categoryName: plain.categoryName,
+    variants,
+    inStock: variants.some((v) => v.available > 0)
+  };
+}
+
+module.exports = { list, findById, create, update, remove, listActive, listFeatured, listAll, findForEdit, removeIfNoVariants, getActiveDetail };
