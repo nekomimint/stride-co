@@ -57,148 +57,149 @@
       "notFound": "Product not found"
     }
   },
-  "auth": {
-    "invalidCredentials": "Invalid credentials",
-    "loginSuccess": "Login successful",
-    "unauthorized": "Unauthorized",
-    "login": {
-      "title": "Sign in | Stride-Co",
-      "description": "Sign in to your Stride-Co account to access the admin dashboard.",
-      "ariaLabel": "Administrative access",
-      "subtitle": "Admin panel access",
-      "heading": "Sign in",
-      "instructions": "Sign in with your administrator account.",
-      "emailLabel": "Email address",
-      "passwordLabel": "Password",
-      "passwordPlaceholder": "Password",
-      "togglePassword": "Show or hide password",
-      "submit": "Enter admin panel",
-      "demoTitle": "Demo access",
-      "demoEmail": "Email",
-      "demoPassword": "Password",
-      "backToStore": "Back to store"
-    },
-    "validation": {
-      "emailRequired": "Email address is required",
-      "emailInvalid": "Please enter a valid email address",
-      "passwordRequired": "Password is required"
-    }
-  },
-  "customers": {
-    "customerCreated": "Client created succesfully",
-    "findCustomers": "Show customer list",
-    "customerNotFound": "Customer not found",
-    "customerFound": "Customer found",
-    "customerUpdated": "Customer updated",
-    "customerDeleted": "Customer deleted",
-    "cannotAccessCustomer": "You cannot access this customer",
-    "cannotModifyCustomer": "You cannot modify this customer"
-  },
-  "inventory": {
-    "inventoryCreated": "Product inventory created succesfully",
-    "findInventories": "Show product inventories",
-    "inventoryNotFound": "Product inventory not found",
-    "inventoryFound": "Product inventory found",
-    "inventoryUpdated": "Product inventory updated",
-    "inventoryDeleted": "Product inventory deleted",
-    "reservedGreaterStock": "The reservation cannot be greater than the stock"
-  },
-  "order": {
-    "orderCreated": "Order created succesfully",
-    "findOrders": "Show orders",
-    "orderNotFound": "Order not found",
-    "orderFound": "Order found",
-    "orderUpdated": "Order updated",
-    "orderDeleted": "Order deleted",
-    "orderNotInUser": "This order does not belong to the current user"
-  },
-  "permission": {
-    "permissionCreated": "Permission created succesfully",
-    "findPermissions": "Show permissions that can be granted",
-    "permissionNotFound": "Permission not found",
-    "permissionFound": "Permission found",
-    "permissionUpdated": "Permission updated",
-    "permissionDeleted": "Permission deleted"
-  },
-  "product": {
-    "productCreated": "Product created succesfully",
-    "findProducts": "Show product list",
-    "productNotFound": "Product not found",
-    "productFound": "Product found",
-    "productUpdated": "Product updated",
-    "productDeleted": "Product deleted"
-  },
-  "role": {
-    "roleCreated": "Role created succesfully",
-    "findRoles": "Show available roles",
-    "roleNotFound": "Role not found",
-    "roleFound": "Role found",
-    "roleUpdated": "Role updated",
-    "roleDeleted": "Role deleted"
-  },
-  "user": {
-    "userCreated": "User created succesfully",
-    "findUsers": "Show users",
-    "userNotFound": "User not found",
-    "userFound": "User found",
-    "userUpdated": "User updated",
-    "userDeleted": "User deleted",
-    "cannotAccessUser": "You cannot access this user",
-    "cannotModifyUser": "You cannot modify this user",
-    "cannotDeleteUser": "You cannot delete this user"
-  },
-  "variant": {
-    "variantCreated": "Variant created succesfully",
-    "findVariant": "Show product variants",
-    "variantNotFound": "Variant not found",
-    "variantFound": "Variant found",
-    "variantUpdated": "Variant updated",
-    "variantDeleted": "Variant deleted",
-    "variantInInventory": "This variant is already in an inventory"
-  },
-  "error": {
-    "statusLabel": "Status: %s"
-  },
-  "index": {
-    "apiWorking": "API working",
-    "welcome": "Welcome to %s"
-  },
-  "layout": {
-    "defaultTitle": "My API"
-  },
-  "errors": {
-    "notFound": "Not found",
-    "forbidden": "Forbidden",
-    "internal": "Internal server error",
-    "noRole": "No role assigned in token",
-    "errorPermissions": "Internal error while verifying permissions"
-  },
-  "admin": {
+  
+	"auth": {
+		"invalidCredentials": "Invalid credentials",
+		"loginSuccess": "Login successful",
+		"unauthorized": "Unauthorized",
+		"login": {
+			"title": "Sign in | Stride-Co",
+			"description": "Sign in to your Stride-Co account to access the admin dashboard.",
+			"ariaLabel": "Administrative access",
+			"subtitle": "Admin panel access",
+			"heading": "Sign in",
+			"instructions": "Sign in with your administrator account.",
+			"emailLabel": "Email address",
+			"passwordLabel": "Password",
+			"passwordPlaceholder": "Password",
+			"togglePassword": "Show or hide password",
+			"submit": "Enter admin panel",
+			"demoTitle": "Demo access",
+			"demoEmail": "Email",
+			"demoPassword": "Password",
+			"backToStore": "Back to store"
+		},
+		"validation": {
+			"emailRequired": "Email address is required",
+			"emailInvalid": "Please enter a valid email address",
+			"passwordRequired": "Password is required"
+		}
+	},
+	"customers": {
+		"customerCreated": "Client created succesfully",
+		"findCustomers": "Show customer list",
+		"customerNotFound": "Customer not found",
+		"customerFound": "Customer found",
+		"customerUpdated": "Customer updated",
+		"customerDeleted": "Customer deleted",
+		"cannotAccessCustomer": "You cannot access this customer",
+		"cannotModifyCustomer": "You cannot modify this customer"
+	},
+	"inventory": {
+		"inventoryCreated": "Product inventory created succesfully",
+		"findInventories": "Show product inventories",
+		"inventoryNotFound": "Product inventory not found",
+		"inventoryFound": "Product inventory found",
+		"inventoryUpdated": "Product inventory updated",
+		"inventoryDeleted": "Product inventory deleted",
+		"reservedGreaterStock": "The reservation cannot be greater than the stock"
+	},
+	"order": {
+		"orderCreated": "Order created succesfully",
+		"findOrders": "Show orders",
+		"orderNotFound": "Order not found",
+		"orderFound": "Order found",
+		"orderUpdated": "Order updated",
+		"orderDeleted": "Order deleted",
+		"orderNotInUser": "This order does not belong to the current user"
+	},
+	"permission": {
+		"permissionCreated": "Permission created succesfully",
+		"findPermissions": "Show permissions that can be granted",
+		"permissionNotFound": "Permission not found",
+		"permissionFound": "Permission found",
+		"permissionUpdated": "Permission updated",
+		"permissionDeleted": "Permission deleted"
+	},
+	"product": {
+		"productCreated": "Product created succesfully",
+		"findProducts": "Show product list",
+		"productNotFound": "Product not found",
+		"productFound": "Product found",
+		"productUpdated": "Product updated",
+		"productDeleted": "Product deleted"
+	},
+	"role": {
+		"roleCreated": "Role created succesfully",
+		"findRoles": "Show available roles",
+		"roleNotFound": "Role not found",
+		"roleFound": "Role found",
+		"roleUpdated": "Role updated",
+		"roleDeleted": "Role deleted"
+	},
+	"user": {
+		"userCreated": "User created succesfully",
+		"findUsers": "Show users",
+		"userNotFound": "User not found",
+		"userFound": "User found",
+		"userUpdated": "User updated",
+		"userDeleted": "User deleted",
+		"cannotAccessUser": "You cannot access this user",
+		"cannotModifyUser": "You cannot modify this user",
+		"cannotDeleteUser": "You cannot delete this user"
+	},
+	"variant": {
+		"variantCreated": "Variant created succesfully",
+		"findVariant": "Show product variants",
+		"variantNotFound": "Variant not found",
+		"variantFound": "Variant found",
+		"variantUpdated": "Variant updated",
+		"variantDeleted": "Variant deleted",
+		"variantInInventory": "This variant is already in an inventory"
+	},
+	"error": {
+		"statusLabel": "Status: %s"
+	},
+	"index": {
+		"apiWorking": "API working",
+		"welcome": "Welcome to %s"
+	},
+	"layout": {
+		"defaultTitle": "My API"
+	},
+	"errors": {
+		"notFound": "Not found",
+		"forbidden": "Forbidden",
+		"internal": "Internal server error",
+		"noRole": "No role assigned in token",
+		"errorPermissions": "Internal error while verifying permissions"
+	},
+	"admin": {
     "layout": {
       "defaultTitle": "Admin Panel | Stride-Co"
     },
     "dashboard": {
       "title": "Dashboard | Stride-Co Admin",
-      "heading": "Control Panel",
-      "subtitle": "Overview of sales, catalog, and inventory",
+      "heading": "Control panel",
+      "subtitle": "General overview of sales, catalog and inventory",
       "stats": {
         "revenue": "Total revenue",
-        "ordersRecorded": "recorded orders",
+        "ordersRecorded": "orders recorded",
         "products": "Active products",
         "activeCatalog": "In public catalog",
         "customers": "Customers",
-        "registeredCustomers": "Registered shoppers",
-        "lowStock": "Low stock alerts",
+        "registeredCustomers": "Registered buyers",
+        "lowStock": "Stock alerts",
         "lowStockHint": "Variants with ≤ 5 available"
       },
       "recentOrders": {
         "title": "Recent orders",
         "viewAll": "View all",
-        "id": "Order ID",
+        "id": "Order no.",
         "customer": "Customer",
         "date": "Date",
         "total": "Total",
-        "empty": "No orders recorded yet."
+        "empty": "There are no orders yet."
       },
       "lowStock": {
         "title": "Low inventory",
@@ -206,18 +207,65 @@
         "product": "Product",
         "sku": "SKU",
         "available": "Avail.",
-        "empty": "No variants with low inventory."
+        "empty": "There are no variants with low inventory."
       }
     },
     "nav": {
-      "dashboard": "Dashboard",
+      "dashboard": "Overview",
       "products": "Products",
       "orders": "Orders",
       "customers": "Customers",
       "users": "Users",
       "roles": "Roles",
       "viewStore": "View store",
-      "logout": "Sign out"
+      "logout": "Log out"
+    },
+    "products": {
+      "title": "Products | Stride-Co Admin",
+      "heading": "Products",
+      "subtitle": "SQL · Product — name, brand, category, price and status.",
+      "new": "New product",
+      "edit": "Edit product",
+      "editAction": "Edit",
+      "deleteAction": "Delete",
+      "confirmDelete": "Delete this product? This action cannot be undone.",
+      "empty": "There are no products yet.",
+      "notFound": "Product not found",
+      "created": "Product created",
+      "updated": "Product updated",
+      "deleted": "Product deleted",
+      "hasVariants": "A product with variants cannot be deleted. Deactivate it instead.",
+      "table": {
+        "id": "ID",
+        "product": "Product",
+        "category": "Category",
+        "price": "Price",
+        "status": "Status",
+        "actions": "Action"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "form": {
+        "name": "Name",
+        "brand": "Brand",
+        "category": "Category",
+        "price": "Price MXN",
+        "description": "Description",
+        "active": "Active",
+        "save": "Save",
+        "cancel": "Cancel"
+      },
+      "errors": {
+        "nameRequired": "Name is required.",
+        "nameLength": "Name cannot exceed 150 characters.",
+        "brandLength": "Brand cannot exceed 100 characters.",
+        "categoryInvalid": "Select a valid category.",
+        "priceRequired": "Price is required.",
+        "priceInvalid": "Enter a valid price (0 or greater).",
+        "descriptionLength": "Description cannot exceed 2000 characters."
+      }
     }
   }
 }

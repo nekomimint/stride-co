@@ -1,0 +1,22 @@
+// Se guarda en una cookie corta porque no usamos sesiones en servidor.
+// Requiere cookie-parser ANTES de este middleware.
+module.exports = function flash(req, res, next) {
+  // res.flash('success', req.__('admin.products.created'))
+  res.flash = (type, message) => {
+    res.cookie('flash', { type, message }, {
+      httpOnly: true,
+      sameSite: 'lax',
+      maxAge: 10 * 1000
+    });
+  };
+
+  const stored = req.cookies && req.cookies.flash;
+  if (stored && typeof stored === 'object' && typeof stored.message === 'string') {
+    res.locals.flash = {
+      type: stored.type === 'danger' ? 'danger' : 'success',
+      message: stored.message
+    };
+    res.clearCookie('flash'); // se muestra una sola vez
+  }
+  next();
+};

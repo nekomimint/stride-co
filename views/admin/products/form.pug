@@ -1,0 +1,38 @@
+extends ../../layouts/admin
+include ../../mixins/formField
+
+block content
+  include ../../partials/flash
+
+  - var action = mode === 'edit' ? '/admin/products/' + productId : '/admin/products'
+
+  .card.p-4
+    form(method='post', action=action, novalidate)
+      .row.g-3
+        +formField('name', __('admin.products.form.name'), values.name, errors, { required: true, maxlength: 150 })
+        +formField('brand', __('admin.products.form.brand'), values.brand, errors, { maxlength: 100 })
+
+        .col-md-6
+          label.form-label(for='f_category_id')= __('admin.products.form.category')
+          select#f_category_id.form-select(name='category_id', class=(errors.category_id ? 'is-invalid' : ''))
+            each cat in categories
+              option(value=cat.id, selected=(String(cat.id) === String(values.category_id)))= cat.name
+          if errors.category_id
+            .invalid-feedback= errors.category_id
+
+        +formField('price', __('admin.products.form.price'), values.price, errors, { type: 'number', step: '100', min: '0', required: true })
+
+        .col-12
+          label.form-label(for='f_description')= __('admin.products.form.description')
+          textarea#f_description.form-control(name='description', rows='3', class=(errors.description ? 'is-invalid' : ''))= values.description
+          if errors.description
+            .invalid-feedback= errors.description
+
+        .col-12
+          .form-check
+            input#f_active.form-check-input(type='checkbox', name='active', checked=values.active)
+            label.form-check-label(for='f_active')= __('admin.products.form.active')
+
+      .d-flex.gap-2.mt-4
+        button.btn.btn-dark(type='submit')= __('admin.products.form.save')
+        a.btn.btn-outline-secondary(href='/admin/products')= __('admin.products.form.cancel')
