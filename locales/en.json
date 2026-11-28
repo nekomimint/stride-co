@@ -11,6 +11,51 @@
       "products": "Products",
       "cart": "Cart"
     },
+
+    "cart": {
+			"title": "Stride-Co | Cart",
+			"description": "Review and manage the products in your Stride-Co cart.",
+			"breadcrumb": "Stride-Co / Cart",
+			"heading": "Your shopping cart",
+			"continueShopping": "Continue shopping",
+			"itemsPanelTitle": "Products in your cart",
+			"itemsOne": "1 item",
+			"itemsMany": "{{count}} items",
+			"size": "Size: {{size}}",
+			"color": "Color: {{color}}",
+			"skuAvailable": "SKU: {{sku}} · Available: {{available}}",
+			"unitPrice": "Unit price:",
+			"subtotal": "Subtotal",
+			"decrease": "Decrease quantity",
+			"increase": "Increase quantity",
+			"quantity": "Quantity",
+			"update": "Update",
+			"remove": "Remove product",
+			"summaryTitle": "Order summary",
+			"summaryItems": "Items ({{count}})",
+			"shippingEstimate": "Estimated shipping",
+			"free": "Free",
+			"total": "Total",
+			"keepExploring": "Keep exploring",
+			"savedNotice": "Your cart is saved automatically in this browser.",
+			"emptyTitle": "Your cart is empty",
+			"emptyDescription": "Browse the Stride-Co sneaker catalog and add your favorite sizes.",
+			"exploreCatalog": "Browse catalog",
+			"notices": {
+				"added": "Product added to your cart.",
+				"updated": "Quantity updated successfully.",
+				"removed": "Product removed from your cart.",
+				"cappedToStock": "The quantity was adjusted to the available stock.",
+				"adjusted": "Some products or quantities were adjusted based on availability."
+			},
+			"errors": {
+				"invalidVariant": "The selected variant is not valid.",
+				"invalidQuantity": "The quantity entered is not valid.",
+				"notFound": "The requested variant was not found.",
+				"outOfStock": "This variant is currently out of stock."
+			}
+		},
+
     "footer": {
       "links": "Catalog · Orders · Support",
       "rights": "© 2026 Stride-Co. All rights reserved."
@@ -57,7 +102,7 @@
       "notFound": "Product not found"
     }
   },
-  
+
 	"auth": {
 		"invalidCredentials": "Invalid credentials",
 		"loginSuccess": "Login successful",

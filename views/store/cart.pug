@@ -5,15 +5,12 @@ block content
   .container.py-5
     .d-flex.justify-content-between.align-items-center.flex-wrap.gap-3.mb-4
       div
-        //- TODO i18n: store.cart.breadcrumb
-        span.tiny.text-uppercase.fw-bold Stride-Co / Carrito
-        //- TODO i18n: store.cart.heading
-        h2.fw-bold.mb-0 Tu carrito de compras
+        span.tiny.text-uppercase.fw-bold= __('store.cart.breadcrumb')
+        h2.fw-bold.mb-0= __('store.cart.heading')
       if items && items.length
-        //- TODO i18n: store.cart.continueShopping
         a.btn.btn-outline-dark(href='/products')
           i.bi.bi-arrow-left.me-2
-          | Seguir comprando
+          = __('store.cart.continueShopping')
 
     if noticeMessage
       .alert.alert-success.d-flex.align-items-center.gap-2.mb-4(role='alert')
@@ -31,9 +28,8 @@ block content
         .col-lg-8
           .store-panel
             .d-flex.justify-content-between.align-items-center.pb-3.mb-3.border-bottom
-              //- TODO i18n: store.cart.itemsPanelTitle
-              h5.fw-bold.mb-0 Productos en tu carrito
-              span.pill= totalItems === 1 ? '1 artículo' : totalItems + ' artículos'
+              h5.fw-bold.mb-0= __('store.cart.itemsPanelTitle')
+              span.pill= totalItems === 1 ? __('store.cart.itemsOne') : __('store.cart.itemsMany', { count: totalItems })
 
             each item, index in items
               .d-flex.flex-column.flex-sm-row.justify-content-between.gap-3.py-3(class=(index < items.length - 1 ? 'border-bottom' : ''))
@@ -47,78 +43,74 @@ block content
                     h6.fw-bold.mb-1
                       a.text-decoration-none.text-reset(href='/products/' + item.productId)= item.name
                     .d-flex.flex-wrap.gap-2.mb-2
-                      if item.categoryName
-                        span.badge.text-bg-light= item.categoryName
+                      if item.categoryKey
+                        span.badge.text-bg-light= __('store.categories.' + item.categoryKey)
                       if item.size
-                        span.pill Talla: #{item.size}
+                        span.pill= __('store.cart.size', { size: item.size })
                       if item.color
-                        span.pill Color: #{item.color}
-                    .tiny SKU: #{item.sku} · Disponibles: #{item.available}
+                        span.pill= __('store.cart.color', { color: item.color })
+                    .tiny= __('store.cart.skuAvailable', { sku: item.sku, available: item.available })
                     .mt-1
-                      span.tiny Precio unitario: 
+                      span.tiny= __('store.cart.unitPrice') + ' '
                       strong
                         +money(item.unitPrice)
 
                 .d-flex.flex-column.align-items-sm-end.justify-content-between.gap-2
                   .text-sm-end
-                    .tiny Subtotal
+                    .tiny= __('store.cart.subtotal')
                     strong.fs-5
                       +money(item.subtotal)
 
                   .d-flex.align-items-center.flex-wrap.gap-2
                     form.d-inline(method='post', action='/cart/items/' + item.variantId)
                       input(type='hidden', name='delta', value='-1')
-                      button.btn.btn-sm.btn-outline-dark(type='submit', aria-label='Disminuir cantidad')
+                      button.btn.btn-sm.btn-outline-dark(type='submit', aria-label=__('store.cart.decrease'))
                         i.bi.bi-dash
 
                     form.d-flex.align-items-center.gap-1(method='post', action='/cart/items/' + item.variantId)
-                      input.form-control.form-control-sm.text-center(type='number', name='quantity', value=item.quantity, min='1', max=item.available, style='width:68px', aria-label='Cantidad')
-                      button.btn.btn-sm.btn-dark(type='submit') Actualizar
+                      input.form-control.form-control-sm.text-center(type='number', name='quantity', value=item.quantity, min='1', max=item.available, style='width:68px', aria-label=__('store.cart.quantity'))
+                      button.btn.btn-sm.btn-dark(type='submit')= __('store.cart.update')
 
                     form.d-inline(method='post', action='/cart/items/' + item.variantId)
                       input(type='hidden', name='delta', value='1')
-                      button.btn.btn-sm.btn-outline-dark(type='submit', disabled=(item.quantity >= item.available), aria-label='Aumentar cantidad')
+                      button.btn.btn-sm.btn-outline-dark(type='submit', disabled=(item.quantity >= item.available), aria-label=__('store.cart.increase'))
                         i.bi.bi-plus
 
                     form.d-inline(method='post', action='/cart/items/' + item.variantId + '/delete')
-                      button.btn.btn-sm.btn-outline-danger(type='submit', aria-label='Eliminar producto')
+                      button.btn.btn-sm.btn-outline-danger(type='submit', aria-label=__('store.cart.remove'))
                         i.bi.bi-trash
 
         .col-lg-4
           .store-panel
-            //- TODO i18n: store.cart.summaryTitle
-            h5.fw-bold.pb-3.mb-3.border-bottom Resumen del pedido
+            h5.fw-bold.pb-3.mb-3.border-bottom= __('store.cart.summaryTitle')
             .d-flex.justify-content-between.mb-2
-              span.text-secondary Artículos (#{totalItems})
+              span.text-secondary= __('store.cart.summaryItems', { count: totalItems })
               span
                 +money(subtotal)
             .d-flex.justify-content-between.mb-3
-              span.text-secondary Envío estimado
+              span.text-secondary= __('store.cart.shippingEstimate')
               span.text-success.fw-semibold
                 if shipping === 0
-                  | Gratis
+                  = __('store.cart.free')
                 else
                   +money(shipping)
             .d-flex.justify-content-between.align-items-center.pt-3.mb-4.border-top
-              strong.fs-5 Total
+              strong.fs-5= __('store.cart.total')
               strong.fs-4
                 +money(total)
-            //- TODO i18n: store.cart.checkoutCta
             a.btn.btn-lime.w-100.mb-2(href='/products')
-              | Seguir explorando
+              = __('store.cart.keepExploring')
               i.bi.bi-arrow-right.ms-2
             p.tiny.mb-0.text-center
               i.bi.bi-shield-check.me-1
-              | Tu carrito se guarda automáticamente en este navegador.
+              = __('store.cart.savedNotice')
     else
       .store-panel.text-center.py-5.mx-auto(style='max-width:620px')
         i.bi.bi-bag.display-3.text-secondary
-        //- TODO i18n: store.cart.emptyTitle
-        h4.fw-bold.mt-3 Tu carrito está vacío
-        //- TODO i18n: store.cart.emptyDescription
-        p.text-secondary.mb-4 Explora el catálogo de tenis Stride-Co y agrega tus tallas favoritas.
+        h4.fw-bold.mt-3= __('store.cart.emptyTitle')
+        p.text-secondary.mb-4= __('store.cart.emptyDescription')
         .d-flex.justify-content-center.flex-wrap.gap-2
           a.btn.btn-lime(href='/products')
-            | Explorar catálogo
+            = __('store.cart.exploreCatalog')
             i.bi.bi-arrow-right.ms-2
-          a.btn.btn-outline-dark(href='/') Volver al inicio
+          a.btn.btn-outline-dark(href='/')= __('common.backHome')

@@ -1,20 +1,9 @@
 const { URLSearchParams } = require('url');
 const cartService = require('../../services/cart.service');
 
-const NOTICE_MESSAGES = {
-  added: 'Producto agregado a tu carrito.',
-  updated: 'Cantidad actualizada correctamente.',
-  removed: 'Producto eliminado de tu carrito.',
-  cappedToStock: 'Se ajustó la cantidad al stock disponible.',
-  adjusted: 'Algunos productos o cantidades se ajustaron según disponibilidad.'
-};
+const NOTICE_KEYS = ['added', 'updated', 'removed', 'cappedToStock', 'adjusted'];
 
-const ERROR_MESSAGES = {
-  invalidVariant: 'La variante seleccionada no es válida.',
-  invalidQuantity: 'La cantidad ingresada no es válida.',
-  notFound: 'No se encontró la variante solicitada.',
-  outOfStock: 'Esta variante no cuenta con stock disponible por el momento.'
-};
+const ERROR_KEYS = ['invalidVariant', 'invalidQuantity', 'notFound', 'outOfStock'];
 
 function buildRedirectUrl(req, { notice, error } = {}) {
   const rawReturnTo = String(req.body?.returnTo || '').trim();
@@ -45,9 +34,8 @@ async function cart(req, res, next) {
     const errorKey = req.query.error || null;
 
     res.render('store/cart', {
-      // TODO i18n: store.cart.title y store.cart.description
-      title: 'Stride-Co | Carrito',
-      description: 'Revisa y administra los productos de tu carrito en Stride-Co.',
+      title: req.__('store.cart.title'),
+      description: req.__('store.cart.description'),
       active: 'cart',
       cartCount: cartData.totalItems,
       items: cartData.items,
@@ -55,8 +43,8 @@ async function cart(req, res, next) {
       subtotal: cartData.subtotal,
       shipping: cartData.shipping,
       total: cartData.total,
-      noticeMessage: NOTICE_MESSAGES[noticeKey] || null,
-      errorMessage: ERROR_MESSAGES[errorKey] || null
+      noticeMessage: NOTICE_KEYS.includes(noticeKey) ? req.__(`store.cart.notices.${noticeKey}`) : null,
+      errorMessage: ERROR_KEYS.includes(errorKey) ? req.__(`store.cart.errors.${errorKey}`) : null
     });
   } catch (err) {
     next(err);

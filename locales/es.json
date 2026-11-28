@@ -10,6 +10,51 @@
       "products": "Productos",
       "cart": "Carrito"
     },
+
+    "cart": {
+			"title": "Stride-Co | Carrito",
+			"description": "Revisa y administra los productos de tu carrito en Stride-Co.",
+			"breadcrumb": "Stride-Co / Carrito",
+			"heading": "Tu carrito de compras",
+			"continueShopping": "Seguir comprando",
+			"itemsPanelTitle": "Productos en tu carrito",
+			"itemsOne": "1 artículo",
+			"itemsMany": "{{count}} artículos",
+			"size": "Talla: {{size}}",
+			"color": "Color: {{color}}",
+			"skuAvailable": "SKU: {{sku}} · Disponibles: {{available}}",
+			"unitPrice": "Precio unitario:",
+			"subtotal": "Subtotal",
+			"decrease": "Disminuir cantidad",
+			"increase": "Aumentar cantidad",
+			"quantity": "Cantidad",
+			"update": "Actualizar",
+			"remove": "Eliminar producto",
+			"summaryTitle": "Resumen del pedido",
+			"summaryItems": "Artículos ({{count}})",
+			"shippingEstimate": "Envío estimado",
+			"free": "Gratis",
+			"total": "Total",
+			"keepExploring": "Seguir explorando",
+			"savedNotice": "Tu carrito se guarda automáticamente en este navegador.",
+			"emptyTitle": "Tu carrito está vacío",
+			"emptyDescription": "Explora el catálogo de tenis Stride-Co y agrega tus tallas favoritas.",
+			"exploreCatalog": "Explorar catálogo",
+			"notices": {
+				"added": "Producto agregado a tu carrito.",
+				"updated": "Cantidad actualizada correctamente.",
+				"removed": "Producto eliminado de tu carrito.",
+				"cappedToStock": "Se ajustó la cantidad al stock disponible.",
+				"adjusted": "Algunos productos o cantidades se ajustaron según disponibilidad."
+			},
+			"errors": {
+				"invalidVariant": "La variante seleccionada no es válida.",
+				"invalidQuantity": "La cantidad ingresada no es válida.",
+				"notFound": "No se encontró la variante solicitada.",
+				"outOfStock": "Esta variante no cuenta con stock disponible por el momento."
+			}
+		},
+
     "footer": {
       "links": "Catálogo · Pedidos · Soporte",
       "rights": "© 2026 Stride-Co. Todos los derechos reservados."
@@ -56,7 +101,7 @@
       "notFound": "Producto no encontrado"
     }
   },
-  
+
 	"auth": {
 		"invalidCredentials": "Credenciales inválidas",
 		"loginSuccess": "Inicio de sesión exitoso",

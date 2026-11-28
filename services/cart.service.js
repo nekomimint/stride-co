@@ -1,7 +1,7 @@
 const Product = require('../models/relationals/Product');
 const ProductVariant = require('../models/relationals/ProductVariant');
 const Inventory = require('../models/relationals/Inventory');
-const { nameById } = require('../utils/categories');
+const { nameById, keyById } = require('../utils/categories');
 
 const CART_COOKIE = 'stride_cart';
 const COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
@@ -250,6 +250,7 @@ async function getCartView(rawCookie) {
       name: variant.product.name,
       brand: variant.product.brand,
       categoryName: nameById(variant.product.category_id),
+      categoryKey: keyById(variant.product.category_id),
       sku: variant.sku,
       size: variant.size,
       color: variant.color,
