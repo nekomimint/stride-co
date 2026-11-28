@@ -1,4 +1,51 @@
 {
+	"common": {
+		"search": "Search",
+		"pagination": "Pagination",
+		"backHome": "Back to home",
+		"language": "Language"
+	},
+	"store": {
+		"nav": {
+			"home": "Home",
+			"products": "Products"
+		},
+		"footer": {
+			"links": "Catalog · Orders · Support",
+			"rights": "© 2026 Stride-Co. All rights reserved."
+		},
+		"categories": {
+			"urban": "Urban",
+			"running": "Running",
+			"training": "Training"
+		},
+		"home": {
+			"title": "Stride-Co | Home",
+			"description": "Urban, sport and essential sneakers to move at your own pace.",
+			"badge": "NEW COLLECTION · STRIDE 2026",
+			"heroLine1": "FIND YOUR",
+			"heroLine2": "NEXT STEP.",
+			"heroText": "Urban, sport and essential sneakers to move at your own pace.",
+			"explore": "Explore collection",
+			"featuredLabel": "Picked for you",
+			"featuredTitle": "Featured",
+			"viewCatalog": "View catalog",
+			"featuredEmpty": "There are no featured products yet."
+		},
+		"catalog": {
+			"title": "Stride-Co | Products",
+			"description": "Stride-Co sneaker catalog: search by name and filter by category.",
+			"breadcrumb": "Stride-Co / Shop",
+			"heading": "All products",
+			"searchPlaceholder": "Search product...",
+			"searchLabel": "Search product",
+			"categoryLabel": "Category",
+			"allCategories": "All categories",
+			"empty": "No products found.",
+			"clearFilters": "Clear filters"
+		}
+	},
+
 	"auth": {
     "invalidCredentials": "Invalid credentials",
     "loginSuccess": "Login successful",

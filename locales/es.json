@@ -1,4 +1,52 @@
 {
+	"common": {
+		"search": "Buscar",
+		"pagination": "Paginación",
+		"backHome": "Volver al inicio",
+		"language": "Idioma"
+	},
+
+	"store": {
+		"nav": {
+			"home": "Inicio",
+			"products": "Productos"
+		},
+		"footer": {
+			"links": "Catálogo · Pedidos · Soporte",
+			"rights": "© 2026 Stride-Co. Todos los derechos reservados."
+		},
+		"categories": {
+			"urban": "Urbanos",
+			"running": "Running",
+			"training": "Training"
+		},
+		"home": {
+			"title": "Stride-Co | Inicio",
+			"description": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+			"badge": "NUEVA COLECCIÓN · STRIDE 2026",
+			"heroLine1": "ENCUENTRA TU",
+			"heroLine2": "SIGUIENTE PASO.",
+			"heroText": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+			"explore": "Explorar colección",
+			"featuredLabel": "Seleccionados para ti",
+			"featuredTitle": "Destacados",
+			"viewCatalog": "Ver catálogo",
+			"featuredEmpty": "Aún no hay productos destacados."
+		},
+		"catalog": {
+			"title": "Stride-Co | Productos",
+			"description": "Catálogo de tenis Stride-Co: busca por nombre y filtra por categoría.",
+			"breadcrumb": "Stride-Co / Tienda",
+			"heading": "Todos los productos",
+			"searchPlaceholder": "Buscar producto...",
+			"searchLabel": "Buscar producto",
+			"categoryLabel": "Categoría",
+			"allCategories": "Todas las categorías",
+			"empty": "No se encontraron productos.",
+			"clearFilters": "Limpiar filtros"
+		}
+	},
+
 	"auth": {
 		"invalidCredentials": "Credenciales inválidas",
 		"loginSuccess": "Inicio de sesión exitoso",

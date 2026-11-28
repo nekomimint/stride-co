@@ -8,6 +8,8 @@ var logger = require('morgan');
 const { expressjwt } = require('express-jwt');
 const i18n = require('./config/i18n');
 
+const language = require('./middlewares/language');
+
 // --------------------------------------- ROUTERS DE LA API ---------------------------------
 var indexRouter = require('./routes/api/index');
 var usersRouter = require('./routes/api/users');
@@ -49,7 +51,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Internacionalización
 app.use(i18n.init);
 
-// Le pasa el idioma y el conteo del carrito a las vistas 
+app.use(language);
+
+// Le pasa el idioma a las vistas 
 app.use((req, res, next) => {
   res.locals.locale = req.getLocale();
   res.locals.cartCount = cartService.countCookieItems(req.cookies?.[cartService.CART_COOKIE]);

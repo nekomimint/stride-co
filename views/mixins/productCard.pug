@@ -5,8 +5,8 @@ mixin productCard(product)
   .col-sm-6.col-lg-3
     a.product-tile.d-block.text-decoration-none.text-reset(href='/products/' + product.id)
       .shoe-art(style='background:' + colors[product.id % 4])
-        if product.categoryName
-          span.tag.badge.text-bg-light= product.categoryName
+        if product.categoryKey
+          span.tag.badge.text-bg-light= __('store.categories.' + product.categoryKey)
         span.shoe
           i.bi.bi-image
       .p-3

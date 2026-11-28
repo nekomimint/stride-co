@@ -5,31 +5,23 @@ block content
   .container.py-5
     .d-flex.justify-content-between.align-items-center.flex-wrap.gap-3.mb-4
       div
-        //- TODO i18n: store.catalog.breadcrumb
-        span.tiny.text-uppercase.fw-bold Stride-Co / Tienda
-        //- TODO i18n: store.catalog.heading
-        h2.fw-bold.mb-0 Todos los productos
+        span.tiny.text-uppercase.fw-bold= __('store.catalog.breadcrumb')
+        h2.fw-bold.mb-0= __('store.catalog.heading')
       form.d-flex.gap-2.flex-wrap(method='get', action='/products')
-        //- TODO i18n: store.catalog.searchPlaceholder y store.catalog.searchLabel
-        input.form-control(type='search', name='q', value=q, placeholder='Buscar producto...', aria-label='Buscar producto')
-        //- TODO i18n: store.catalog.categoryLabel
-        select.form-select(name='category', aria-label='Categoría')
-          //- TODO i18n: store.catalog.allCategories
-          option(value='') Todas las categorías
+        input.form-control(type='search', name='q', value=q, placeholder=__('store.catalog.searchPlaceholder'), aria-label=__('store.catalog.searchLabel'))
+        select.form-select(name='category', aria-label=__('store.catalog.categoryLabel'))
+          option(value='')= __('store.catalog.allCategories')
           each cat in categories
-            option(value=cat.name, selected=(cat.name === category))= cat.name
-        //- TODO i18n: common.search
-        button.btn.btn-dark(type='submit') Buscar
+            option(value=cat.name, selected=(cat.name === category))= __('store.categories.' + cat.key)
+        button.btn.btn-dark(type='submit')= __('common.search')
 
     .row.g-4
       each product in products
         +productCard(product)
       else
         .col-12
-          //- TODO i18n: store.catalog.empty
-          p.text-secondary No se encontraron productos.
+          p.text-secondary= __('store.catalog.empty')
           if q || category
-            //- TODO i18n: store.catalog.clearFilters
-            a.btn.btn-outline-dark(href='/products') Limpiar filtros
+            a.btn.btn-outline-dark(href='/products')= __('store.catalog.clearFilters')
 
     include ../partials/pagination
