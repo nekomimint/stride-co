@@ -41,4 +41,30 @@ async function catalog(req, res, next) {
   }
 }
 
-module.exports = { home, catalog };
+
+ 
+// GET /products/:id
+// funcion para los detalles del producto
+async function detail(req, res, next) {
+  try {
+    const product = await productService.getActiveDetail(req.params.id);
+ 
+    if (!product) {
+      const err = new Error(req.__('store.detail.notFound'));
+      err.status = 404; 
+      throw err;
+    }
+ 
+    res.render('store/detail', {
+      title: `${product.name} | Stride-Co`,                 // <title> propio
+      description: (product.description || '').slice(0, 155), // <meta description> propia
+      active: 'catalog',
+      product
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+ 
+module.exports = { home, catalog, detail };
+

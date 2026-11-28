@@ -1,0 +1,42 @@
+extends ../layouts/store
+include ../mixins/format
+
+block content
+  - var colors = ['#e9f1fd', '#f3e9df', '#e6f0e9', '#eae8f6']
+  .container.py-5
+    a.btn.btn-link.text-dark.ps-0.mb-3.text-decoration-none(href='/products')
+      i.bi.bi-arrow-left
+      |  #{__('store.detail.back')}
+
+    .row.g-4
+      .col-md-6
+        .shoe-art.rounded-4(style='height:420px;background:' + colors[product.id % 4])
+          span.shoe(style='font-size:11rem')
+            i.bi.bi-image
+
+      .col-md-6
+        span.tiny.text-uppercase #{product.categoryName} / #{product.brand}
+        h1.fw-bold.mt-2= product.name
+        h3.fw-bold
+          +money(product.price)
+        p.text-secondary.py-3= product.description
+
+        if product.variants.length
+          //- Formulario HTML normal: funciona sin JavaScript (lo procesa F4)
+          form(method='post', action='/cart/items')
+            input(type='hidden', name='quantity', value='1')
+            label.form-label.fw-semibold(for='variantId')= __('store.detail.selectVariant')
+            select#variantId.form-select.mb-3(name='variantId', required)
+              each v in product.variants
+                option(value=v.id, disabled=(v.available === 0))= __('store.detail.variantOption', { size: v.size, color: v.color, available: v.available })
+            button.btn.btn-dark.btn-lg.w-100(type='submit', disabled=!product.inStock)
+              i.bi.bi-bag-plus.me-2
+              = __('store.detail.addToCart')
+            if !product.inStock
+              p.text-danger.small.mt-2= __('store.detail.outOfStock')
+        else
+          p.text-secondary= __('store.detail.noVariants')
+
+        p.tiny.mt-3
+          i.bi.bi-truck
+          |  #{__('store.detail.shipping')}

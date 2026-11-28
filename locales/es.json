@@ -1,169 +1,179 @@
 {
-	"common": {
-		"search": "Buscar",
-		"pagination": "Paginación",
-		"backHome": "Volver al inicio",
-		"language": "Idioma"
-	},
-
-	"store": {
-		"nav": {
-			"home": "Inicio",
-			"products": "Productos"
-		},
-		"footer": {
-			"links": "Catálogo · Pedidos · Soporte",
-			"rights": "© 2026 Stride-Co. Todos los derechos reservados."
-		},
-		"categories": {
-			"urban": "Urbanos",
-			"running": "Running",
-			"training": "Training"
-		},
-		"home": {
-			"title": "Stride-Co | Inicio",
-			"description": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
-			"badge": "NUEVA COLECCIÓN · STRIDE 2026",
-			"heroLine1": "ENCUENTRA TU",
-			"heroLine2": "SIGUIENTE PASO.",
-			"heroText": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
-			"explore": "Explorar colección",
-			"featuredLabel": "Seleccionados para ti",
-			"featuredTitle": "Destacados",
-			"viewCatalog": "Ver catálogo",
-			"featuredEmpty": "Aún no hay productos destacados."
-		},
-		"catalog": {
-			"title": "Stride-Co | Productos",
-			"description": "Catálogo de tenis Stride-Co: busca por nombre y filtra por categoría.",
-			"breadcrumb": "Stride-Co / Tienda",
-			"heading": "Todos los productos",
-			"searchPlaceholder": "Buscar producto...",
-			"searchLabel": "Buscar producto",
-			"categoryLabel": "Categoría",
-			"allCategories": "Todas las categorías",
-			"empty": "No se encontraron productos.",
-			"clearFilters": "Limpiar filtros"
-		}
-	},
-
-	"auth": {
-		"invalidCredentials": "Credenciales inválidas",
-		"loginSuccess": "Inicio de sesión exitoso",
-		"unauthorized": "No autorizado",
-		"login": {
-			"title": "Iniciar sesión | Stride-Co",
-			"description": "Inicia sesión en tu cuenta de Stride-Co para acceder al panel administrativo.",
-			"ariaLabel": "Acceso administrativo",
-			"subtitle": "Acceso al panel administrativo",
-			"heading": "Iniciar sesión",
-			"instructions": "Ingresa con tu cuenta de administrador.",
-			"emailLabel": "Correo electrónico",
-			"passwordLabel": "Contraseña",
-			"passwordPlaceholder": "Contraseña",
-			"togglePassword": "Mostrar u ocultar contraseña",
-			"submit": "Entrar al administrador",
-			"demoTitle": "Acceso de demostración",
-			"demoEmail": "Correo",
-			"demoPassword": "Contraseña",
-			"backToStore": "Volver a la tienda"
-		},
-		"validation": {
-			"emailRequired": "El correo electrónico es obligatorio",
-			"emailInvalid": "Ingresa un correo electrónico válido",
-			"passwordRequired": "La contraseña es obligatoria"
-		}
-	},
-	"customers": {
-		"customerCreated": "Cliente creado exitosamente",
-		"findCustomers": "Mostrar la lista de clientes",
-		"customerNotFound": "No se encontró al cliente",
-		"customerFound": "Cliente encontrado",
-		"customerUpdated": "Cliente actualizado",
-		"customerDeleted": "Cliente eliminado",
-		"cannotAccessCustomer": "No puedes acceder a este cliente",
-		"cannotModifyCustomer": "No puedes modificar este cliente"
-	},
-	"inventory": {
-		"inventoryCreated": "Inventario del producto creado exitosamente",
-		"findInventories": "Lista de inventarios de productos",
-		"inventoryNotFound": "Inventario de producto no encontrado",
-		"inventoryFound": "Inventario de producto encontrado",
-		"inventoryUpdated": "Inventario de producto actualizado",
-		"inventoryDeleted": "Inventario de producto eliminado",
-		"reservedGreaterStock": "La reserva no puede ser mayor que el stock"
-	},
-	"order": {
-		"orderCreated": "Orden creada exitosamente",
-		"findOrders": "Mostrar la lista de órdenes",
-		"orderNotFound": "No se encontró la orden",
-		"orderFound": "Orden encontrada",
-		"orderUpdated": "Orden actualizada",
-		"orderDeleted": "Orden eliminada",
-		"orderNotInUser": "Esta orden no le pertenece al usuario actual"
-	},
-	"permission": {
-		"permissionCreated": "Permiso creado exitosamente",
-		"findPermissions": "Mostrar los permissos que se pueden otorgar a los usuarios",
-		"permissionNotFound": "No se encontró el permiso",
-		"permissionFound": "Permiso encontrado",
-		"permissionUpdated": "Permiso actualizado",
-		"permissionDeleted": "Permiso eliminado"
-	},
-	"product": {
-		"productCreated": "Producto creado exitosamente",
-		"findProducts": "Mostrar la lista de productos",
-		"productNotFound": "No se encontró el producto",
-		"productFound": "Producto encontrado",
-		"productUpdated": "Producto actualizado",
-		"productDeleted": "Producto eliminado"
-	},
-	"role": {
-		"roleCreated": "Rol creado exitosamente",
-		"findRoles": "Mostrar los roles disponibles",
-		"roleNotFound": "No se encontró el rol",
-		"roleFound": "Rol encontrado",
-		"roleUpdated": "Rol actualizado",
-		"roleDeleted": "Rol eliminado"
-	},
-	"user": {
-		"userCreated": "Usuario creado exitosamente",
-		"findUsers": "Mostrar la lista de usuarios",
-		"userNotFound": "Usuario no encontrado",
-		"userFound": "Usuario encontrado",
-		"userUpdated": "Usuario actualizado",
-		"userDeleted": "Usuario eliminado",
-		"cannotAccessUser": "No puedes acceder a este usuario",
-		"cannotModifyUser": "No puedes modificar este usuario",
-		"cannotDeleteUser": "No puedes eliminar este usuario"
-	},
-	"variant": {
-		"variantCreated": "Variante creada exitosamente",
-		"findVariant": "Mostrar la lista de variantes de productos",
-		"variantNotFound": "Variante no encontrada",
-		"variantFound": "Variante encontrada",
-		"variantUpdated": "Variante actualizada",
-		"variantDeleted": "Variante eliminada",
-		"variantInInventory": "Esta variante ya está en un inventario"
-	},
-	"error": {
-		"statusLabel": "Estado: %s"
-	},
-	"index": {
-		"apiWorking": "API funcionando",
-		"welcome": "Bienvenido a %s"
-	},
-	"layout": {
-		"defaultTitle": "Mi API"
-	},
-	"errors": {
-		"notFound": "No encontrado",
-		"forbidden": "Acceso denegado",
-		"internal": "Error interno del servidor",
-		"noRole": "Sin rol asignado en el token",
-		"errorPermissions": "Error interno mientras se verificaban los permisos"
-	},
-"admin": {
+  "common": {
+    "search": "Buscar",
+    "pagination": "Paginación",
+    "backHome": "Volver al inicio",
+    "language": "Idioma"
+  },
+  "store": {
+    "nav": {
+      "home": "Inicio",
+      "products": "Productos",
+      "cart": "Carrito"
+    },
+    "footer": {
+      "links": "Catálogo · Pedidos · Soporte",
+      "rights": "© 2026 Stride-Co. Todos los derechos reservados."
+    },
+    "categories": {
+      "urban": "Urbanos",
+      "running": "Running",
+      "training": "Training"
+    },
+    "home": {
+      "title": "Stride-Co | Inicio",
+      "description": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+      "badge": "NUEVA COLECCIÓN · STRIDE 2026",
+      "heroLine1": "ENCUENTRA TU",
+      "heroLine2": "SIGUIENTE PASO.",
+      "heroText": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+      "explore": "Explorar colección",
+      "featuredLabel": "Seleccionados para ti",
+      "featuredTitle": "Destacados",
+      "viewCatalog": "Ver catálogo",
+      "featuredEmpty": "Aún no hay productos destacados."
+    },
+    "catalog": {
+      "title": "Stride-Co | Productos",
+      "description": "Catálogo de tenis Stride-Co: busca por nombre y filtra por categoría.",
+      "breadcrumb": "Stride-Co / Tienda",
+      "heading": "Todos los productos",
+      "searchPlaceholder": "Buscar producto...",
+      "searchLabel": "Buscar producto",
+      "categoryLabel": "Categoría",
+      "allCategories": "Todas las categorías",
+      "empty": "No se encontraron productos.",
+      "clearFilters": "Limpiar filtros",
+      "viewDetail": "Ver detalle"
+    },
+    "detail": {
+      "back": "Volver al catálogo",
+      "selectVariant": "Seleccionar variante (talla y color)",
+      "variantOption": "Talla {{size}} · {{color}} — Disponibles: {{available}}",
+      "addToCart": "Agregar a la bolsa",
+      "outOfStock": "Producto agotado por el momento.",
+      "noVariants": "Este producto aún no tiene variantes disponibles.",
+      "shipping": "Envío nacional · Compra de demostración",
+      "notFound": "Producto no encontrado"
+    }
+  },
+  "auth": {
+    "invalidCredentials": "Credenciales inválidas",
+    "loginSuccess": "Inicio de sesión exitoso",
+    "unauthorized": "No autorizado",
+    "login": {
+      "title": "Iniciar sesión | Stride-Co",
+      "description": "Inicia sesión en tu cuenta de Stride-Co para acceder al panel administrativo.",
+      "ariaLabel": "Acceso administrativo",
+      "subtitle": "Acceso al panel administrativo",
+      "heading": "Iniciar sesión",
+      "instructions": "Ingresa con tu cuenta de administrador.",
+      "emailLabel": "Correo electrónico",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "Contraseña",
+      "togglePassword": "Mostrar u ocultar contraseña",
+      "submit": "Entrar al administrador",
+      "demoTitle": "Acceso de demostración",
+      "demoEmail": "Correo",
+      "demoPassword": "Contraseña",
+      "backToStore": "Volver a la tienda"
+    },
+    "validation": {
+      "emailRequired": "El correo electrónico es obligatorio",
+      "emailInvalid": "Ingresa un correo electrónico válido",
+      "passwordRequired": "La contraseña es obligatoria"
+    }
+  },
+  "customers": {
+    "customerCreated": "Cliente creado exitosamente",
+    "findCustomers": "Mostrar la lista de clientes",
+    "customerNotFound": "No se encontró al cliente",
+    "customerFound": "Cliente encontrado",
+    "customerUpdated": "Cliente actualizado",
+    "customerDeleted": "Cliente eliminado",
+    "cannotAccessCustomer": "No puedes acceder a este cliente",
+    "cannotModifyCustomer": "No puedes modificar este cliente"
+  },
+  "inventory": {
+    "inventoryCreated": "Inventario del producto creado exitosamente",
+    "findInventories": "Lista de inventarios de productos",
+    "inventoryNotFound": "Inventario de producto no encontrado",
+    "inventoryFound": "Inventario de producto encontrado",
+    "inventoryUpdated": "Inventario de producto actualizado",
+    "inventoryDeleted": "Inventario de producto eliminado",
+    "reservedGreaterStock": "La reserva no puede ser mayor que el stock"
+  },
+  "order": {
+    "orderCreated": "Orden creada exitosamente",
+    "findOrders": "Mostrar la lista de órdenes",
+    "orderNotFound": "No se encontró la orden",
+    "orderFound": "Orden encontrada",
+    "orderUpdated": "Orden actualizada",
+    "orderDeleted": "Orden eliminada",
+    "orderNotInUser": "Esta orden no le pertenece al usuario actual"
+  },
+  "permission": {
+    "permissionCreated": "Permiso creado exitosamente",
+    "findPermissions": "Mostrar los permissos que se pueden otorgar a los usuarios",
+    "permissionNotFound": "No se encontró el permiso",
+    "permissionFound": "Permiso encontrado",
+    "permissionUpdated": "Permiso actualizado",
+    "permissionDeleted": "Permiso eliminado"
+  },
+  "product": {
+    "productCreated": "Producto creado exitosamente",
+    "findProducts": "Mostrar la lista de productos",
+    "productNotFound": "No se encontró el producto",
+    "productFound": "Producto encontrado",
+    "productUpdated": "Producto actualizado",
+    "productDeleted": "Producto eliminado"
+  },
+  "role": {
+    "roleCreated": "Rol creado exitosamente",
+    "findRoles": "Mostrar los roles disponibles",
+    "roleNotFound": "No se encontró el rol",
+    "roleFound": "Rol encontrado",
+    "roleUpdated": "Rol actualizado",
+    "roleDeleted": "Rol eliminado"
+  },
+  "user": {
+    "userCreated": "Usuario creado exitosamente",
+    "findUsers": "Mostrar la lista de usuarios",
+    "userNotFound": "Usuario no encontrado",
+    "userFound": "Usuario encontrado",
+    "userUpdated": "Usuario actualizado",
+    "userDeleted": "Usuario eliminado",
+    "cannotAccessUser": "No puedes acceder a este usuario",
+    "cannotModifyUser": "No puedes modificar este usuario",
+    "cannotDeleteUser": "No puedes eliminar este usuario"
+  },
+  "variant": {
+    "variantCreated": "Variante creada exitosamente",
+    "findVariant": "Mostrar la lista de variantes de productos",
+    "variantNotFound": "Variante no encontrada",
+    "variantFound": "Variante encontrada",
+    "variantUpdated": "Variante actualizada",
+    "variantDeleted": "Variante eliminada",
+    "variantInInventory": "Esta variante ya está en un inventario"
+  },
+  "error": {
+    "statusLabel": "Estado: %s"
+  },
+  "index": {
+    "apiWorking": "API funcionando",
+    "welcome": "Bienvenido a %s"
+  },
+  "layout": {
+    "defaultTitle": "Mi API"
+  },
+  "errors": {
+    "notFound": "No encontrado",
+    "forbidden": "Acceso denegado",
+    "internal": "Error interno del servidor",
+    "noRole": "Sin rol asignado en el token",
+    "errorPermissions": "Error interno mientras se verificaban los permisos"
+  },
+  "admin": {
     "layout": {
       "defaultTitle": "Panel Administrativo | Stride-Co"
     },

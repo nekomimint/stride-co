@@ -6,6 +6,7 @@ const { findByName, nameById, keyById } = require('../utils/categories');
 // esto se agrego para la parte de detail
 const Inventory = require('../models/relationals/Inventory');
 
+
 const PAGE_SIZE = 8;
 
 async function list() {
