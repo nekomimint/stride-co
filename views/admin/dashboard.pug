@@ -1,0 +1,81 @@
+extends ../layouts/admin
+
+block content
+  .row.g-3.mb-4
+    .col-12.col-sm-6.col-xl-3
+      .stat
+        .tiny.mb-1= __('admin.dashboard.stats.revenue')
+        strong $#{Number(stats.totalRevenue || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        .tiny.mt-1 #{stats.totalOrders} #{__('admin.dashboard.stats.ordersRecorded')}
+
+    .col-12.col-sm-6.col-xl-3
+      .stat
+        .tiny.mb-1= __('admin.dashboard.stats.products')
+        strong #{stats.activeProducts} / #{stats.totalProducts}
+        .tiny.mt-1= __('admin.dashboard.stats.activeCatalog')
+
+    .col-12.col-sm-6.col-xl-3
+      .stat
+        .tiny.mb-1= __('admin.dashboard.stats.customers')
+        strong= stats.totalCustomers
+        .tiny.mt-1= __('admin.dashboard.stats.registeredCustomers')
+
+    .col-12.col-sm-6.col-xl-3
+      .stat
+        .tiny.mb-1= __('admin.dashboard.stats.lowStock')
+        strong(class=(stats.lowStockCount > 0 ? 'text-danger' : 'text-success'))= stats.lowStockCount
+        .tiny.mt-1= __('admin.dashboard.stats.lowStockHint')
+
+  .row.g-4
+    .col-12.col-lg-7
+      .card.p-3.h-100
+        .d-flex.justify-content-between.align-items-center.mb-3
+          h2.h6.fw-bold.mb-0= __('admin.dashboard.recentOrders.title')
+          if can('orders', 'read')
+            a.btn.btn-sm.btn-outline-dark(href='/admin/orders')= __('admin.dashboard.recentOrders.viewAll')
+
+        if recentOrders && recentOrders.length
+          .table-responsive
+            table.table.table-hover.mb-0
+              thead.table-light
+                tr
+                  th= __('admin.dashboard.recentOrders.id')
+                  th= __('admin.dashboard.recentOrders.customer')
+                  th= __('admin.dashboard.recentOrders.date')
+                  th.text-end= __('admin.dashboard.recentOrders.total')
+              tbody
+                each order in recentOrders
+                  tr
+                    td.fw-semibold ##{String(order._id).slice(-6).toUpperCase()}
+                    td= order.customerId ? (order.customerId.name || order.customerId.email) : '—'
+                    td.tiny= order.createdAt ? new Date(order.createdAt).toLocaleDateString(getLocale()) : '—'
+                    td.text-end.fw-semibold $#{(order.totals && order.totals.total ? Number(order.totals.total) : 0).toFixed(2)}
+        else
+          p.tiny.mb-0= __('admin.dashboard.recentOrders.empty')
+
+    .col-12.col-lg-5
+      .card.p-3.h-100
+        .d-flex.justify-content-between.align-items-center.mb-3
+          h2.h6.fw-bold.mb-0= __('admin.dashboard.lowStock.title')
+          if can('products', 'read')
+            a.btn.btn-sm.btn-outline-dark(href='/admin/products')= __('admin.dashboard.lowStock.manage')
+
+        if lowStockItems && lowStockItems.length
+          .table-responsive
+            table.table.table-hover.mb-0
+              thead.table-light
+                tr
+                  th= __('admin.dashboard.lowStock.product')
+                  th= __('admin.dashboard.lowStock.sku')
+                  th.text-end= __('admin.dashboard.lowStock.available')
+              tbody
+                each item in lowStockItems
+                  tr
+                    td
+                      .fw-semibold= item.productName
+                      .tiny #{item.size} · #{item.color}
+                    td.tiny= item.sku
+                    td.text-end
+                      span.badge(class=(item.available <= 0 ? 'text-bg-danger' : 'text-bg-warning'))= item.available
+        else
+          p.tiny.mb-0= __('admin.dashboard.lowStock.empty')

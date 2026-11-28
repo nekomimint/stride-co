@@ -28,8 +28,13 @@ const cartService = require('./services/cart.service');
 // --------------------------------------- ROUTERS Y MIDDLEWARES WEB --------------------------
 const { attachWebUser } = require('./middlewares/webAuth');
 const authWebRouter = require('./routes/web/auth');
+const indexWebRouter = require('./routes/web/index');
+const adminWebRouter = require('./routes/web/admin');
 
 var app = express();
+
+// Ayuda con la detección automática de HTTPS en el controller auth
+app.set('trust proxy', 1);
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -61,6 +66,8 @@ app.use(attachWebUser);
 app.use('/', authWebRouter);
 app.use('/', storeWebRouter);
 app.use('/cart', cartWebRouter);
+app.use('/', indexWebRouter);
+app.use('/admin', adminWebRouter);
 
 // Middleware JWT con excepcion para login y health
 const SECRET_KEY = config.get("auth.jwtSecret");

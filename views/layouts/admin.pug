@@ -1,0 +1,97 @@
+doctype html
+html(lang=getLocale())
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title= title || __('admin.layout.defaultTitle')
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css')
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css')
+    link(rel='stylesheet', href='/css/stride.css')
+  body
+    aside.admin-sidebar.d-flex.flex-column
+      a.brand.text-white.text-decoration-none.d-block.px-3.mb-4(href='/admin')
+        | STRIDE
+        span .CO
+
+      nav.nav.flex-column.gap-1.flex-grow-1
+        a.nav-link.d-flex.align-items-center.gap-2(
+          href='/admin'
+          class=(activeMenu === 'dashboard' ? 'active' : '')
+        )
+          i.bi.bi-speedometer2
+          span.sidebar-label= __('admin.nav.dashboard')
+
+        if can('products', 'read')
+          a.nav-link.d-flex.align-items-center.gap-2(
+            href='/admin/products'
+            class=(activeMenu === 'products' ? 'active' : '')
+          )
+            i.bi.bi-box-seam
+            span.sidebar-label= __('admin.nav.products')
+
+        if can('orders', 'read')
+          a.nav-link.d-flex.align-items-center.gap-2(
+            href='/admin/orders'
+            class=(activeMenu === 'orders' ? 'active' : '')
+          )
+            i.bi.bi-receipt
+            span.sidebar-label= __('admin.nav.orders')
+
+        if can('customers', 'read')
+          a.nav-link.d-flex.align-items-center.gap-2(
+            href='/admin/customers'
+            class=(activeMenu === 'customers' ? 'active' : '')
+          )
+            i.bi.bi-people
+            span.sidebar-label= __('admin.nav.customers')
+
+        if can('users', 'read')
+          a.nav-link.d-flex.align-items-center.gap-2(
+            href='/admin/users'
+            class=(activeMenu === 'users' ? 'active' : '')
+          )
+            i.bi.bi-person-badge
+            span.sidebar-label= __('admin.nav.users')
+
+        if can('roles', 'read')
+          a.nav-link.d-flex.align-items-center.gap-2(
+            href='/admin/roles'
+            class=(activeMenu === 'roles' ? 'active' : '')
+          )
+            i.bi.bi-shield-lock
+            span.sidebar-label= __('admin.nav.roles')
+
+      .border-top.border-secondary.pt-3.mt-3.px-2
+        .d-flex.justify-content-center.gap-2.mb-3.sidebar-label
+          a.btn.btn-sm(
+            href='?lang=es'
+            class=(getLocale() === 'es' ? 'btn-lime' : 'btn-outline-light')
+          ) ES
+          a.btn.btn-sm(
+            href='?lang=en'
+            class=(getLocale() === 'en' ? 'btn-lime' : 'btn-outline-light')
+          ) EN
+
+        a.nav-link.d-flex.align-items-center.gap-2.mb-1(href='/')
+          i.bi.bi-shop
+          span.sidebar-label= __('admin.nav.viewStore')
+
+        form(method='POST', action='/logout')
+          button.nav-link.w-100.border-0.bg-transparent.text-start.d-flex.align-items-center.gap-2.text-danger(type='submit')
+            i.bi.bi-box-arrow-right
+            span.sidebar-label= __('admin.nav.logout')
+
+    main.admin-main
+      .admin-top
+        div
+          h1.h3.fw-bold.mb-0= pageHeading || __('admin.dashboard.heading')
+          if pageSubtitle
+            p.tiny.mb-0= pageSubtitle
+        if currentUser
+          .d-flex.align-items-center.gap-2
+            span.pill.fw-semibold= currentUser.role
+            span.tiny.d-none.d-sm-inline= currentUser.email
+
+      block content
+
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js')
