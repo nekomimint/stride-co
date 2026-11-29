@@ -1,0 +1,9 @@
+extends ../layouts/store
+
+block content
+  .container.py-5.text-center
+    .store-panel.mx-auto(style='max-width:600px')
+      i.bi.bi-shield-lock.display-2
+      h2.fw-bold.mt-3 403
+      p.text-secondary= message
+      a.btn.btn-dark(href='/')= __('common.backHome')

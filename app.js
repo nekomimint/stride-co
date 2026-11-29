@@ -146,7 +146,9 @@ app.use(function (err, req, res, next) {
   res.locals.title = 'Stride-Co | ' + res.locals.message;
   res.locals.description = res.locals.message;
   res.status(status);
-  res.render(status === 404 ? 'errors/404' : 'errors/500');
+  //res.render(status === 404 ? 'errors/404' : 'errors/500');
+  const ERROR_VIEWS = { 403: 'errors/403', 404: 'errors/404' };
+  res.render(ERROR_VIEWS[status] || 'errors/500');
 });
 
 module.exports = app;
