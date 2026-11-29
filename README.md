@@ -593,6 +593,19 @@ local-production.json
 }
 ```
 
+### Funcionalidades SSR 
+Se implementaron las siguientes funcionalidades en la app:
+
+| ID | Funcionalidad | Rutas | Permiso | Responsable | Evidencia |
+|---|---|---|---|---|---|
+| F1 | Inicio y cierre de sesión | /login, /logout | Pública | Amir Ovedi Mendiaz Rodriguez | (Hay que poner el enlace a docs/ssr/) |
+| F2 | Pantalla de inicio y catálogo con búsqueda | /, /products?q=&category=&page= | Pública | Alan Fabricio Vega Gutiérrez | (Hay que poner el enlace a docs/ssr/) |
+| F3 | Detalle de producto | /products/:id | Pública | Jesús Manuel Villegas Terrazas | (Hay que poner el enlace a docs/ssr/) |
+| F4 | Bolsa de compra | /cart, /cart/items, /cart/items/:variantId, /cart/items/:variantId/delete | Pública | Edgar Klassen Saenz | (Hay que poner el enlace a docs/ssr/) |
+| F7 | Dashboard | GET /admin | products:read:any, orders:read:any | Amir Ovedi Mendiaz Rodriguez | (Hay que poner el enlace a docs/ssr/) |
+| F8 | Productos | /admin/products, /admin/products/new, /admin/products, /admin/products/:id/edit, /admin/products/:id, /admin/products/:id/delete | products: *:any | Jesús Manuel Villegas Terrazas | (Hay que poner el enlace a docs/ssr/) |
+
+
 ## Autores
 
 * **Jesús Manuel Villegas Terrazas** — 385743
