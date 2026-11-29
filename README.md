@@ -12,7 +12,7 @@
 | **Actividad** | Proyecto Integrador - Stide-co |
 | **Equipo** | Equipo N° 4 |
 | **Integrantes** | • Jesús Manuel Villegas Terrazas (385743)<br>• Alan Fabricio Vega Gutiérrez (385658)<br>• Edgar Klassen Saenz (385429)<br>• Amir Ovedi Mendiaz Rodriguez (385686) |
-| **Fecha de entrega** | 20/09/2026 |
+| **Fecha de entrega** | 29/11/2026 |
 
 ## Descripción
 
@@ -530,9 +530,133 @@ El análisis de calidad y formateo de código se realiza con ESLint para asegura
 Para ejecutar la revisión estática ejecuta:
 *npm run lint*
 
+## Sesión y pantallas SSR
+
+### Cómo se guarda la sesión
+
+La tienda y el panel usan el mismo JWT del Entregable 2, pero lo guardan en una cookie en lugar de
+enviarlo en el encabezado `Authorization` (el navegador no lo manda solo al cambiar de página).
+
+1. `POST /login` valida el formulario con `express-validator` y las credenciales con el servicio de
+   autenticación (bcrypt), si son correctas, guarda el token en la cookie `access_token` con
+   `httpOnly` (el JavaScript del navegador no puede leerla), `sameSite: lax`, `secure` cuando la
+   petición llega por HTTPS (Render) y una duración de 15 minutos, si no, vuelve a mostrar el
+   formulario con código 400 y el mensaje de error traducido.
+2. En cada petición web, el middleware `attachWebUser` (`middlewares/webAuth.js`) verifica el JWT,
+   consulta al usuario y su rol en la base de datos y, si está inactivo o el token no es válido,
+   borra la cookie deja disponibles `req.auth`, `res.locals.currentUser` y el helper
+   `can(recurso, acción, alcance)` para las vistas.
+3. `requireWebAuth` protege las rutas del panel: sin sesión redirige a
+   `/login?returnTo=<página pedida>` y después de iniciar sesión, regresa a esa página.
+4. `authorize(recurso, acción, alcance)` valida el permiso con las reglas leídas de la base de datos
+   en cada petición (los mismos permisos que la API, sin reiniciar el servidor), ocultar un botón
+   con `can()` en la vista no sustituye a `authorize` en la ruta.
+5. `POST /logout` borra la cookie y regresa a la tienda.
+
+La API (`/api/...`) sigue usando `Authorization: Bearer <token>`.
+
+Otras cookies de la aplicación:
+
+| Cookie | Uso |
+|--------|-----|
+| `access_token` | JWT de la sesión (15 minutos) |
+| `stride_cart` | Carrito: solo guarda `variantId` y cantidad, precios y existencias se consultan en el servidor |
+| `lang` | Idioma elegido (`es` o `en`) con el selector del encabezado o con `?lang=` |
+
+### Cómo agregar una pantalla nueva
+
+Ejemplo: listado de variantes en `GET /admin/variants`.
+
+1. **Servicio** (`services/variant.service.js`): la consulta vive aquí y la comparten la API y la web.
+
+   ```js
+   async function listAll() {
+     return ProductVariant.findAll({ include: [{ model: Product, as: 'product' }], order: [['id', 'ASC']] });
+   }
+   ```
+
+2. **Controller web** (`controllers/web/adminVariants.js`): llama al servicio, renderiza la vista y
+   manda los errores a `next(err)`.
+
+   ```js
+   async function index(req, res, next) {
+     try {
+       const variants = await variantService.listAll();
+       res.render('admin/variants/index', {
+         title: req.__('admin.variants.title'),
+         pageHeading: req.__('admin.variants.heading'),
+         pageSubtitle: req.__('admin.variants.subtitle'),
+         activeMenu: 'variants',
+         variants
+       });
+     } catch (err) {
+       next(err);
+     }
+   }
+   ```
+
+3. **Ruta** (`routes/web/admin.js`): `GET` para consultar y `POST` para modificar, siempre con `authorize`,
+   el router ya pasa por `requireWebAuth`.
+
+   ```js
+   router.get('/variants', authorize('variants', 'read', 'any'), variantsCtrl.index);
+   ```
+
+   Si la pantalla va en un router nuevo, se monta en `app.js` junto a los demás routers web.
+
+4. **Vista Pug** (`views/admin/variants/index.pug`): extiende el layout, usa partials y mixins y cubre el
+   estado de lista vacía.
+
+   ```pug
+   extends ../../layouts/admin
+
+   block content
+     include ../../partials/flash
+     if variants && variants.length
+       .table-responsive
+         table.table.align-middle.bg-white
+           thead.table-light
+             tr
+               th= __('admin.variants.table.sku')
+               th= __('admin.variants.table.product')
+           tbody
+             each v in variants
+               tr
+                 td= v.sku
+                 td= v.product.name
+     else
+       p.text-secondary= __('admin.variants.empty')
+   ```
+
+5. **Claves de traducción**: agregar las mismas claves en `locales/es.json` y `locales/en.json`
+   (`admin.variants.title`, `heading`, `subtitle`, `empty`, `table.sku`, `table.product`). La prueba
+   de paridad falla si una clave existe en un solo idioma.
+
+6. **Menú**: agregar el enlace en `views/layouts/admin.pug` dentro de `if can('variants', 'read', 'any')`.
+
+Si la pantalla tiene formularios: rutas `POST` explícitas (`/:id` y `/:id/delete`), reglas de
+validación en `validators/`, respuesta 400 con el mismo formulario, errores por campo y valores
+capturados, y `redirect` con mensaje flash después de guardar (patrón Post/Redirect/Get).
+
 ## API PÚBLICA
-### Url Pública 
-https://stride-co-drfc.onrender.com/
+### Url Pública
+Base: https://stride-co-drfc.onrender.com/
+
+| Parte | URL | Acceso |
+|-------|-----|--------|
+| Tienda (inicio) | https://stride-co-drfc.onrender.com/ | Pública |
+| Catálogo | https://stride-co-drfc.onrender.com/products | Pública |
+| Detalle de producto | https://stride-co-drfc.onrender.com/products/:id | Pública |
+| Carrito | https://stride-co-drfc.onrender.com/cart | Pública |
+| Inicio de sesión | https://stride-co-drfc.onrender.com/login | Pública |
+| Panel administrativo | https://stride-co-drfc.onrender.com/admin | Requiere sesión y permisos |
+| Productos del panel | https://stride-co-drfc.onrender.com/admin/products | Requiere sesión y permisos |
+| API (JSON) | https://stride-co-drfc.onrender.com/api/... | Bearer token |
+
+La tienda y el panel muestran páginas HTML renderizadas en el servidor (Pug) y usan una cookie
+de sesión con el mismo JWT de la API. La API sigue respondiendo JSON con `Authorization: Bearer <token>`.
+El idioma se cambia con el selector ES / EN del encabezado o con `?lang=es` / `?lang=en`.
+
 ### Health check
 <img width="1014" height="277" alt="image" src="https://github.com/user-attachments/assets/debf30ba-0db5-4af7-a3f7-4eae8f0e70a1" />
 
@@ -545,6 +669,17 @@ y no se reutilizan en ningún otro lugar.
 | admin | Jesus Vill     | jesus@gmail.com | admin123   |
 | sales | Dany Martinez  | dany@gmail.com  | sales123   |
 | user  | Sofia Rivero   | sofia@gmail.com | usuario123 |
+
+#### Qué usuario usar para probar cada funcionalidad
+
+| ID | Funcionalidad | URL | Usuario | Resultado esperado |
+|----|---------------|-----|---------|--------------------|
+| F1 | Inicio y cierre de sesión | `/login`, `/logout` | Cualquiera de los tres | Con credenciales correctas entra y la cookie guarda la sesión. Con credenciales incorrectas vuelve al formulario con un mensaje de error. `Cerrar sesión` elimina la cookie. |
+| F2 | Inicio y catálogo | `/`, `/products?q=&category=&page=` | Sin sesión | Se ven los productos activos, la búsqueda, el filtro y la paginación. |
+| F3 | Detalle de producto | `/products/:id` | Sin sesión | Se ve el producto con sus variantes y disponibilidad. Un id inexistente responde 404. |
+| F4 | Bolsa de compra | `/cart` | Sin sesión | Agregar, cambiar cantidad y eliminar artículos. Los precios y el stock los calcula el servidor. |
+| F7 | Dashboard | `/admin` | admin o sales | Entran y ven el panel. `sofia@gmail.com` (user) recibe 403 porque no tiene `orders:read:any`. Sin sesión redirige a `/login`. |
+| F8 | Administración de productos | `/admin/products` | admin (completo) | admin: listar, crear, editar y eliminar. sales y user: solo ven el listado (`products:read:any`); crear, editar y eliminar responden 403. |
 
 ### Ejemplo de uso
 #### consultar un recurso:
