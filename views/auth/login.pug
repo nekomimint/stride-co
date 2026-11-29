@@ -66,20 +66,6 @@ html(lang=locale || 'es')
               = __('auth.login.submit')
               i.bi.bi-arrow-right.ms-1
 
-          if !isProduction
-            .rounded-3.bg-light.border.p-3.small.mt-4
-              .fw-bold.mb-1
-                i.bi.bi-info-circle.me-1
-                = __('auth.login.demoTitle')
-              div
-                = __('auth.login.demoEmail')
-                | : 
-                code jesus@gmail.com
-              div
-                = __('auth.login.demoPassword')
-                | : 
-                code admin123
-
           a.btn.btn-link.text-dark.w-100.mt-3.text-decoration-none(href='/')
             i.bi.bi-arrow-left.me-1
             = __('auth.login.backToStore')
