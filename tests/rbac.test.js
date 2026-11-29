@@ -34,7 +34,7 @@ describe('Pruebas Unitarias de Control de Acceso RBAC (tests/rbac.test.js)', () 
   beforeEach(() => {
     jest.resetModules();
     authorize = require('../middlewares/authorize');
-    ordersController = require('../controllers/orders');
+    ordersController = require('../controllers/api/orders');
     Order = require('../models/documents').Order;
     Customer = require('../models/documents').Customer;
 
@@ -54,7 +54,7 @@ describe('Pruebas Unitarias de Control de Acceso RBAC (tests/rbac.test.js)', () 
   });
 
   afterEach(() => {
-    logSpy.mockRestore();
+    if (logSpy) logSpy.mockRestore();
     jest.restoreAllMocks();
   });
 
@@ -63,7 +63,7 @@ describe('Pruebas Unitarias de Control de Acceso RBAC (tests/rbac.test.js)', () 
 
     await authorize('orders', 'delete', 'any')(req, res, next);
 
-    expect(next).toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith();
     expect(res.status).not.toHaveBeenCalled();
   });
 
@@ -72,8 +72,8 @@ describe('Pruebas Unitarias de Control de Acceso RBAC (tests/rbac.test.js)', () 
 
     await authorize('orders', 'delete', 'any')(req, res, next);
 
-    expect(res.status).toHaveBeenCalledWith(403);
-    expect(next).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith(expect.objectContaining({ status: 403 }));
+    expect(res.status).not.toHaveBeenCalled();
   });
 
   test('3. Recurso propio (USER -> orders:read:own)', async () => {
@@ -81,7 +81,7 @@ describe('Pruebas Unitarias de Control de Acceso RBAC (tests/rbac.test.js)', () 
 
     await authorize('orders', 'read', 'own')(req, res, next);
 
-    expect(next).toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith();
     expect(req.canAny).toBe(false);
   });
 
@@ -120,7 +120,7 @@ describe('Pruebas Unitarias de Control de Acceso RBAC (tests/rbac.test.js)', () 
 
     await authorize('orders', 'read', 'any')(req, res, next);
 
-    expect(res.status).toHaveBeenCalledWith(403);
-    expect(next).not.toHaveBeenCalled();
+    expect(next).toHaveBeenCalledWith(expect.objectContaining({ status: 403 }));
+    expect(res.status).not.toHaveBeenCalled();
   });
 });

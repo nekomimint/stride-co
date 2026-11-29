@@ -160,7 +160,7 @@ describe('Suite F7: Dashboard Administrativo SSR (GET /admin)', () => {
     expect(res.text).toContain('href="/admin/roles"');
   });
 
-  test('GET /admin oculta rutas sin permiso en el sidebar (can()) para rol user', async () => {
+  test('GET /admin devuelve 403 si el rol (user) no tiene permiso orders:read:any', async () => {
     jest.spyOn(User, 'findByPk').mockResolvedValue({
       id: 3,
       email: 'sofia@stride.com',
@@ -176,10 +176,33 @@ describe('Suite F7: Dashboard Administrativo SSR (GET /admin)', () => {
       ])
     );
 
+    const token = buildValidToken({ sub: '3', role: 'user' });
+    const res = await request(app)
+      .get('/admin')
+      .set('Accept', 'text/html')
+      .set('Cookie', [`access_token=${token}`]);
+
+    expect(res.statusCode).toBe(403);
+  });
+
+  test('GET /admin oculta rutas sin permiso en el sidebar (can()) para rol con acceso parcial', async () => {
+    jest.spyOn(User, 'findByPk').mockResolvedValue({
+      id: 2,
+      email: 'ventas@stride.com',
+      active: true,
+      role: { name: 'sales' }
+    });
+    jest.spyOn(Role, 'findAll').mockResolvedValue(
+      buildRolesMock('sales', [
+        'products:read:any',
+        'orders:read:any'
+      ])
+    );
+
     mockPgDashboardData();
     mockMongoDashboardData();
 
-    const token = buildValidToken({ sub: '3', role: 'user' });
+    const token = buildValidToken({ sub: '2', role: 'sales' });
     const res = await request(app)
       .get('/admin')
       .set('Cookie', [`access_token=${token}`]);
@@ -187,7 +210,7 @@ describe('Suite F7: Dashboard Administrativo SSR (GET /admin)', () => {
     expect(res.statusCode).toBe(200);
     expect(res.text).toContain('href="/admin"');
     expect(res.text).toContain('href="/admin/products"');
-    expect(res.text).not.toContain('href="/admin/orders"');
+    expect(res.text).toContain('href="/admin/orders"');
     expect(res.text).not.toContain('href="/admin/customers"');
     expect(res.text).not.toContain('href="/admin/users"');
     expect(res.text).not.toContain('href="/admin/roles"');

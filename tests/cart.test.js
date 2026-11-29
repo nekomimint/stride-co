@@ -39,7 +39,7 @@ describe('Suite Web del Carrito (SSR + Cookies)', () => {
   });
 
   test('GET /cart sin cookie renderiza estado vacío (200)', async () => {
-    const res = await request(app).get('/cart');
+    const res = await request(app).get('/cart?lang=es');
 
     expect(res.statusCode).toBe(200);
     expect(res.text).toContain('Tu carrito está vacío');
@@ -48,7 +48,7 @@ describe('Suite Web del Carrito (SSR + Cookies)', () => {
   test('GET /cart con cookie corrupta no falla con 500 y muestra carrito vacío (200)', async () => {
     const res = await request(app)
       .get('/cart')
-      .set('Cookie', [`${cartService.CART_COOKIE}=esto-no-es-json`]);
+      .set('Cookie', ['lang=es', `${cartService.CART_COOKIE}=esto-no-es-json`]);
 
     expect(res.statusCode).toBe(200);
     expect(res.text).toContain('Tu carrito está vacío');
@@ -77,7 +77,7 @@ describe('Suite Web del Carrito (SSR + Cookies)', () => {
     const cookieValue = encodeURIComponent(JSON.stringify([{ variantId: 10, quantity: 2 }]));
     const res = await request(app)
       .get('/cart')
-      .set('Cookie', [`${cartService.CART_COOKIE}=${cookieValue}`]);
+      .set('Cookie', ['lang=es', `${cartService.CART_COOKIE}=${cookieValue}`]);
 
     expect(res.statusCode).toBe(200);
     expect(res.text).toContain('Productos en tu carrito');

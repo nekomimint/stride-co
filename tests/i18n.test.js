@@ -1,12 +1,12 @@
-/* global describe, test, expect, jest */
+/* global describe, test, expect, jest, afterEach */
 const path = require('path');
 const fs = require('fs');
-const pug = require('pug');
 const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const config = require('config');
 const i18n = require('../config/i18n');
 const app = require('../app');
+const { Product } = require('../models/relationals');
 
 jest.setTimeout(40000);
 
@@ -101,22 +101,36 @@ describe('Pruebas de Internacionalización (i18n)', () => {
     const secretKey = config.has('jwt.secret') ? config.get('jwt.secret') : (process.env.SECRET_KEY || 'LAPATATAPATA');
     const token = jwt.sign({ sub: 1, id: 1, role: 'admin' }, secretKey, { algorithm: 'HS256' });
 
-    test('GET /?lang=en devuelve mensaje traducido en inglés (200)', async () => {
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    test('GET /?lang=en devuelve vista de inicio traducida en inglés (200)', async () => {
+      jest.spyOn(Product, 'findAll').mockResolvedValue([]);
+
       const res = await request(app)
         .get('/?lang=en')
         .set('Authorization', `Bearer ${token}`);
 
       expect(res.statusCode).toBe(200);
-      expect(res.body).toEqual({ message: 'API working' });
+      expect(res.headers['content-type']).toMatch(/text\/html/i);
+      expect(res.text).toContain('<html lang="en">');
+      expect(res.text).toContain('FIND YOUR');
+      expect(res.text).toContain('Explore collection');
     });
 
-    test('GET /?lang=es devuelve mensaje traducido en español (200)', async () => {
+    test('GET /?lang=es devuelve vista de inicio traducida en español (200)', async () => {
+      jest.spyOn(Product, 'findAll').mockResolvedValue([]);
+
       const res = await request(app)
         .get('/?lang=es')
         .set('Authorization', `Bearer ${token}`);
 
       expect(res.statusCode).toBe(200);
-      expect(res.body).toEqual({ message: 'API funcionando' });
+      expect(res.headers['content-type']).toMatch(/text\/html/i);
+      expect(res.text).toContain('<html lang="es">');
+      expect(res.text).toContain('ENCUENTRA TU');
+      expect(res.text).toContain('Explorar colección');
     });
 
     test('Petición a ruta inexistente /ruta-inexistente?lang=es devuelve error 404 en JSON traducido al español', async () => {

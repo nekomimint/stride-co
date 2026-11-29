@@ -316,26 +316,28 @@ describe('Internacionalización (i18n) E2E', () => {
         .set('Cookie', 'lang=es')
         .send({ email: 'fake@example.com', password: 'wrong_password' })
         .expect(401);
-      expect(resFailEs.body.message).toBe('Credenciales Inválidas');
+      expect(resFailEs.body.message).toBe('Credenciales inválidas');
     });
 
     // -------------------------------------------------------------------------
-    // 2. INDEX CONTROLLER / ROUTE
+    // 2. INDEX CONTROLLER / STORE HOME ROUTE
     // -------------------------------------------------------------------------
-    it('[Controlador: index] GET / debe responder con mensaje traducido', async () => {
+    it('[Controlador: store/home] GET / debe responder con vista SSR traducida', async () => {
       const resEn = await request
         .get('/')
-        .set('Authorization', `Bearer ${adminToken}`)
         .set('Cookie', 'lang=en')
         .expect(200);
-      expect(resEn.body.message).toBe('API working');
+      expect(resEn.headers['content-type']).toContain('text/html');
+      expect(resEn.text).toContain('<html lang="en">');
+      expect(resEn.text).toContain('FIND YOUR');
 
       const resEs = await request
         .get('/')
-        .set('Authorization', `Bearer ${adminToken}`)
         .set('Cookie', 'lang=es')
         .expect(200);
-      expect(resEs.body.message).toBe('API funcionando');
+      expect(resEs.headers['content-type']).toContain('text/html');
+      expect(resEs.text).toContain('<html lang="es">');
+      expect(resEs.text).toContain('ENCUENTRA TU');
     });
 
     // -------------------------------------------------------------------------
@@ -548,12 +550,13 @@ describe('Internacionalización (i18n) E2E', () => {
     // 5. PERMISSIONS CONTROLLER (CRUD Completo)
     // -------------------------------------------------------------------------
     it('[Controlador: permissions] ciclo CRUD completo debe responder con mensajes traducidos', async () => {
+      const permSuffix = Date.now();
       // CREATE
       const resCreateEn = await request
         .post('/api/permissions')
         .set('Authorization', `Bearer ${adminToken}`)
         .set('Cookie', 'lang=en')
-        .send({ key: 'crud_i18n:test:en', description: 'Testing permission en' })
+        .send({ key: `crud_i18n:test:en:${permSuffix}`, description: 'Testing permission en' })
         .expect(201);
       expect(resCreateEn.body.message).toBe('Permission created succesfully');
       const permIdEn = resCreateEn.body.data.id;
@@ -563,7 +566,7 @@ describe('Internacionalización (i18n) E2E', () => {
         .post('/api/permissions')
         .set('Authorization', `Bearer ${adminToken}`)
         .set('Cookie', 'lang=es')
-        .send({ key: 'crud_i18n:test:es', description: 'Probando permiso es' })
+        .send({ key: `crud_i18n:test:es:${permSuffix}`, description: 'Probando permiso es' })
         .expect(201);
       expect(resCreateEs.body.message).toBe('Permiso creado exitosamente');
       const permIdEs = resCreateEs.body.data.id;
@@ -884,9 +887,10 @@ describe('Internacionalización (i18n) E2E', () => {
     // -------------------------------------------------------------------------
     it('[Controlador: inventory] ciclo CRUD completo y funciones especiales deben responder con mensajes traducidos', async () => {
       // Crear variantes auxiliares dedicadas para probar inventario
+      const invSuffix = Date.now();
       const existingProduct = await Product.findOne();
       const tempVarEn = await ProductVariant.create({
-        sku: 'INV-AUX-VAR-EN',
+        sku: `INV-AUX-VAR-EN-${invSuffix}`,
         size: '26',
         color: 'Azul',
         product_id: existingProduct.id,
@@ -894,7 +898,7 @@ describe('Internacionalización (i18n) E2E', () => {
       createdVariantIds.push(tempVarEn.id);
 
       const tempVarEs = await ProductVariant.create({
-        sku: 'INV-AUX-VAR-ES',
+        sku: `INV-AUX-VAR-ES-${invSuffix}`,
         size: '26',
         color: 'Rojo',
         product_id: existingProduct.id,
@@ -1322,84 +1326,84 @@ describe('Internacionalización (i18n) E2E', () => {
     });
   });
 
-  describe('Traducciones en TODOS los templates Pug (error.pug, index.pug y layout.pug)', () => {
-    // 1. error.pug & layout.pug (vía petición HTTP a vista de error)
-    it('debe renderizar error.pug y layout.pug con traducciones en inglés (lang=en)', async () => {
+  describe('Traducciones en TODOS los templates Pug (errors/404.pug, store/home.pug y layouts/store.pug)', () => {
+    // 1. errors/404.pug & layouts/store.pug (vía petición HTTP a vista de error)
+    it('debe renderizar errors/404.pug y layouts/store.pug con traducciones en inglés (lang=en)', async () => {
       const response = await request
         .get('/web-nonexistent-page-pug')
         .set('Accept', 'text/html')
         .set('Cookie', 'lang=en')
-        .expect(401);
+        .expect(404);
 
       expect(response.headers['content-type']).toContain('text/html');
-      // layout.pug: <head lang="en">
-      expect(response.text).toContain('<head lang="en">');
-      // error.pug: h1= message
-      expect(response.text).toContain('<h1>Unauthorized</h1>');
-      // error.pug: h2= __("error.statusLabel", status)
-      expect(response.text).toContain('<h2>Status: 401</h2>');
+      expect(response.text).toContain('<html lang="en">');
+      expect(response.text).toMatch(/<h2[^>]*>404<\/h2>/);
+      expect(response.text).toContain('Not found');
+      expect(response.text).toContain('Back to home');
     });
 
-    it('debe renderizar error.pug y layout.pug con traducciones en español (lang=es)', async () => {
+    it('debe renderizar errors/404.pug y layouts/store.pug con traducciones en español (lang=es)', async () => {
       const response = await request
         .get('/web-nonexistent-page-pug')
         .set('Accept', 'text/html')
         .set('Cookie', 'lang=es')
-        .expect(401);
+        .expect(404);
 
       expect(response.headers['content-type']).toContain('text/html');
-      // layout.pug: <head lang="es">
-      expect(response.text).toContain('<head lang="es">');
-      // error.pug: h1= message
-      expect(response.text).toContain('<h1>No autorizado</h1>');
-      // error.pug: h2= __("error.statusLabel", status)
-      expect(response.text).toContain('<h2>Estado: 401</h2>');
+      expect(response.text).toContain('<html lang="es">');
+      expect(response.text).toMatch(/<h2[^>]*>404<\/h2>/);
+      expect(response.text).toContain('No encontrado');
+      expect(response.text).toContain('Volver al inicio');
     });
 
-    // 2. index.pug & layout.pug (vía renderizado del motor Pug de la aplicación)
-    it('debe renderizar index.pug y layout.pug con traducciones en inglés (lang=en)', (done) => {
+    // 2. store/home.pug & layouts/store.pug (vía renderizado del motor Pug de la aplicación)
+    it('debe renderizar store/home.pug y layouts/store.pug con traducciones en inglés (lang=en)', (done) => {
       const dummyReq = { headers: {}, cookies: { lang: 'en' } };
       i18n.init(dummyReq);
 
       app.render(
-        'index',
+        'store/home',
         {
-          title: 'Stride Co',
+          title: dummyReq.__('store.home.title'),
+          description: dummyReq.__('store.home.description'),
+          active: 'home',
+          featured: [],
+          cartCount: 0,
+          langUrl: (lang) => `/?lang=${lang}`,
           __: dummyReq.__.bind(dummyReq),
           locale: dummyReq.getLocale(),
         },
         (err, html) => {
           expect(err).toBeNull();
-          // layout.pug: <head lang="en">
-          expect(html).toContain('<head lang="en">');
-          // index.pug: h1= title
-          expect(html).toContain('<h1>Stride Co</h1>');
-          // index.pug: p= __("index.welcome", title)
-          expect(html).toContain('<p>Welcome to Stride Co</p>');
+          expect(html).toContain('<html lang="en">');
+          expect(html).toContain('FIND YOUR');
+          expect(html).toContain('Explore collection');
           done();
         }
       );
     });
 
-    it('debe renderizar index.pug y layout.pug con traducciones en español (lang=es)', (done) => {
+    it('debe renderizar store/home.pug y layouts/store.pug con traducciones en español (lang=es)', (done) => {
       const dummyReq = { headers: {}, cookies: { lang: 'es' } };
       i18n.init(dummyReq);
 
       app.render(
-        'index',
+        'store/home',
         {
-          title: 'Stride Co',
+          title: dummyReq.__('store.home.title'),
+          description: dummyReq.__('store.home.description'),
+          active: 'home',
+          featured: [],
+          cartCount: 0,
+          langUrl: (lang) => `/?lang=${lang}`,
           __: dummyReq.__.bind(dummyReq),
           locale: dummyReq.getLocale(),
         },
         (err, html) => {
           expect(err).toBeNull();
-          // layout.pug: <head lang="es">
-          expect(html).toContain('<head lang="es">');
-          // index.pug: h1= title
-          expect(html).toContain('<h1>Stride Co</h1>');
-          // index.pug: p= __("index.welcome", title)
-          expect(html).toContain('<p>Bienvenido a Stride Co</p>');
+          expect(html).toContain('<html lang="es">');
+          expect(html).toContain('ENCUENTRA TU');
+          expect(html).toContain('Explorar colección');
           done();
         }
       );
